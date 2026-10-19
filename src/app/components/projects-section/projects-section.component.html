@@ -85,13 +85,27 @@
 
           <!-- Imagen del proyecto -->
           <div class="project-image">
-            <img 
-              [src]="project.images.thumbnail" 
+            <img
+              [src]="project.images.thumbnail"
               [alt]="project.title"
               class="project-thumbnail"
               loading="lazy"
               (error)="onImageError($event)"
             />
+
+            <!--
+              CORREGIDO: el badge "Destacado" se posicionaba con position:absolute
+              relativo a TODA la tarjeta (.project-card), anclado arriba a la derecha
+              con el mismo offset que usa .project-status en el header — quedaba
+              literalmente tapando el texto del estado ("En Producción", "En Desarrollo",
+              etc.) en cualquier proyecto que fuera destacado y tuviera estado. Ahora se
+              posiciona relativo a la imagen (.project-image), que empieza más abajo,
+              así nunca se superpone con el header de la tarjeta.
+            -->
+            <div *ngIf="project.featured" class="featured-badge">
+              <ion-icon name="star" class="featured-icon"></ion-icon>
+              <span class="featured-text">Destacado</span>
+            </div>
             <div class="project-overlay">
               <div class="overlay-actions">
                 <button 
@@ -236,11 +250,6 @@
           </div>
 
           <!-- Badge de proyecto destacado -->
-          <div *ngIf="project.featured" class="featured-badge">
-            <ion-icon name="star" class="featured-icon"></ion-icon>
-            <span class="featured-text">Destacado</span>
-          </div>
-
           <!-- NUEVO: Badge especial para WADs -->
           <div *ngIf="project.type === 'game-mod'" class="wad-badge">
             <ion-icon name="game-controller" class="wad-icon"></ion-icon>

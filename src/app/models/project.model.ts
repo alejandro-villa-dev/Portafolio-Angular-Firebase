@@ -120,7 +120,7 @@ export type ProjectType =
 /**
  * Estado actual del proyecto
  */
-export type ProjectStatus = 'completed' | 'in-production' | 'maintenance' | 'archived';
+export type ProjectStatus = 'completed' | 'in-production' | 'maintenance' | 'archived' | 'in-development';
 
 /**
  * Interfaz para tecnologías utilizadas
@@ -355,6 +355,49 @@ export const ALEJANDRO_PROJECTS: Project[] = [
  * Datos técnicos verificados directamente desde los repositorios reales.
  */
 export const PERSONAL_PROJECTS: Project[] = [
+  {
+    id: 'meditiempo',
+    title: 'MediTiempo - Recordatorio de Medicamentos',
+    shortDescription: 'App Android de alarmas de medicamentos para toda la familia, con foco en accesibilidad. Próximamente en Google Play.',
+    fullDescription: 'Aplicación móvil que calcula automáticamente todas las dosis de un tratamiento y hace sonar una alarma a pantalla completa en cada una, pensada para personas mayores, cuidadores y personas con dificultades para ver u oír. Permite un perfil por cada persona (familiares o pacientes a cargo), calcula intervalos de 1 a 72 horas sin perder ni agregar dosis de más, y resuelve atrasos sin sugerir nunca tomar dos dosis juntas. Los datos se guardan cifrados en el teléfono; la versión Pro suma sincronización opcional entre 2 teléfonos a la vez mediante Firebase. Desarrollo en curso como proyecto personal, sin publicidad.',
+    category: 'personal',
+    areas: ['development'],
+    type: 'mobile-app',
+    technologies: [
+      { name: 'Angular', version: '22', category: 'frontend', color: '#dd0031' },
+      { name: 'Ionic', version: '9', category: 'mobile', color: '#3880ff' },
+      { name: 'Capacitor', category: 'mobile', color: '#119eff' },
+      { name: 'TypeScript', category: 'frontend', color: '#3178c6' },
+      { name: 'SQLite', category: 'database', color: '#003b57' },
+      { name: 'Firebase', category: 'cloud', color: '#ffca28' }
+    ],
+    links: {
+      live: 'https://meditiempo-abc78.web.app'
+    },
+    images: {
+      thumbnail: 'assets/images/meditiempo-logo.png',
+      screenshots: []
+    },
+    dates: {
+      startDate: new Date('2026-09-24')
+    },
+    role: 'Desarrollador Full Stack (App Android + backend Firebase)',
+    status: 'in-development',
+    achievements: [
+      'Alarma a pantalla completa que suena incluso con el teléfono bloqueado o reiniciado, y se adapta a fabricantes (Xiaomi, Huawei, Oppo, Vivo, entre otros) con restricciones propias sobre alarmas en segundo plano',
+      'Cálculo exacto de dosis en intervalos de 1 a 72 horas, sin perder ni agregar dosis de más, incluyendo el cambio de horario de verano',
+      'Datos cifrados en el teléfono, sin necesidad de cuenta ni de internet para la versión gratuita',
+      'Accesibilidad real: asistente inicial de configuración, 4 tamaños de letra, temas para daltonismo y alto contraste, y volumen/vibración reforzados',
+      'Sitio informativo propio ya publicado en Firebase Hosting, con los textos legales y de privacidad'
+    ],
+    challenges: [
+      'Garantizar que la alarma suene de forma confiable en Android pese a las restricciones de ahorro de batería de distintos fabricantes',
+      'Diseñar el cálculo de dosis para que nunca sugiera tomar dos juntas tras un atraso, con un modo "horario estricto" para medicamentos sensibles',
+      'Sincronizar cambios entre 2 teléfonos en segundos (versión Pro) sin que dos cuidadores dupliquen una misma dosis'
+    ],
+    featured: true,
+    displayOrder: 0
+  },
   {
     id: 'carrito-control',
     title: 'CarritoControl - App de Compras y Presupuesto',

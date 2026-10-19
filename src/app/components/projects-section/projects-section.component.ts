@@ -455,7 +455,8 @@ getYouTubeEmbedUrl(videoUrl: string): SafeResourceUrl {
       'completed': 'Completado',
       'in-production': 'En Producción',
       'maintenance': 'Mantenimiento',
-      'archived': 'Archivado'
+      'archived': 'Archivado',
+      'in-development': 'En Desarrollo'
     };
     return labels[status as keyof typeof labels] || status;
   }

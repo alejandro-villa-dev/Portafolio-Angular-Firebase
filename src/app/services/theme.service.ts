@@ -7,20 +7,21 @@
  * Aplica automáticamente la clase correspondiente al document.body.
  */
 
-import { Injectable, Renderer2, RendererFactory2, Inject } from '@angular/core';
+import { Injectable, NgZone, Renderer2, RendererFactory2, Inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ThemeService {
-  
+
   private renderer: Renderer2;
   private readonly THEME_KEY = 'portfolio-theme';
   private currentTheme: 'light' | 'dark' = 'light';
 
   constructor(
     private rendererFactory: RendererFactory2,
+    private ngZone: NgZone,
     @Inject(DOCUMENT) private document: Document
   ) {
     this.renderer = this.rendererFactory.createRenderer(null, null);
@@ -75,10 +76,19 @@ export class ThemeService {
    * @param theme - Tema a aplicar y persistir
    */
   private switchTheme(theme: 'light' | 'dark'): void {
+    // CORREGIDO: `document.startViewTransition()` no está parcheado por zone.js
+    // (es una API demasiado nueva), así que su callback corre FUERA de la zona
+    // de Angular. Sin `ngZone.run()`, el cambio de tema se aplicaba igual al DOM
+    // (Renderer2 no depende de Angular para eso), pero ningún binding de plantilla
+    // que dependiera de `isDarkMode()` se refrescaba (ej: el label "Oscuro/Claro"
+    // del footer quedaba desactualizado hasta el próximo evento que sí disparara
+    // detección de cambios). Envolver en ngZone.run() fuerza esa detección.
     const applyAndSave = () => {
-      this.currentTheme = theme;
-      this.applyTheme(theme);
-      this.saveTheme(theme);
+      this.ngZone.run(() => {
+        this.currentTheme = theme;
+        this.applyTheme(theme);
+        this.saveTheme(theme);
+      });
     };
 
     const doc = this.document as Document & {

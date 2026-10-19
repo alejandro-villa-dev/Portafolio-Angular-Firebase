@@ -450,6 +450,11 @@
   position: relative;
   max-width: 400px;
   margin: 0 auto;
+
+  // Centra el badge (ahora de flujo normal en mobile/tablet) debajo de la foto
+  @media (max-width: 968px) {
+    text-align: center;
+  }
 }
 
 .profile-image {
@@ -530,10 +535,18 @@
   color: white;
   box-shadow: var(--ion-box-shadow-hover);
   animation: pulse 3s ease-in-out infinite;
-  
-  @media (max-width: 768px) {
-    right: 10px;
-    bottom: 5%;
+
+  // CORREGIDO: en el layout de una sola columna (foto arriba, texto abajo),
+  // este badge absoluto se salía del círculo de la foto y quedaba tapando o
+  // cortándose contra el texto que viene después ("¡Hola! Soy...", el nombre).
+  // Debajo de 968px deja de ser absoluto: se convierte en una píldora normal,
+  // centrada, justo debajo de la foto, sin superponerse a nada.
+  @media (max-width: 968px) {
+    position: static;
+    display: inline-block;
+    margin: var(--spacing-md) auto 0;
+    right: auto;
+    bottom: auto;
   }
 }
 
@@ -599,6 +612,10 @@
   border-radius: var(--border-radius-lg);
   transition: all var(--transition-normal);
 
+  @media (max-width: 1024px) {
+    text-align: center;
+  }
+
   &:hover,
   &:focus-within {
     transform: translateY(-4px);
@@ -612,6 +629,11 @@
   align-items: center;
   gap: var(--spacing-sm);
   margin-bottom: var(--spacing-sm);
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    justify-content: center;
+  }
 }
 
 .cv-profile-icon {
@@ -642,6 +664,10 @@
   list-style: none;
   margin: 0 0 var(--spacing-md);
   padding: 0;
+
+  @media (max-width: 1024px) {
+    justify-content: center;
+  }
 }
 
 .cv-profile-badge {

@@ -884,19 +884,75 @@
 // ========================================
 // RESPONSIVE BREAKPOINTS
 // ========================================
+
+// Centrado de texto en móvil/tablet: los párrafos y encabezados de las
+// tarjetas (biografía, diferencial, IA) quedaban alineados a la izquierda
+// aunque el resto de la página (Hero, Skills, Contacto) ya usa texto
+// centrado en estos anchos. Las listas con íconos (bio-highlights,
+// value-points) se dejan alineadas a la izquierda a propósito: centrar
+// líneas de viñetas con ícono se ve desordenado y es menos legible.
+@media (max-width: 1024px) {
+  .biography-block {
+    text-align: center;
+  }
+
+  .bio-header {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .value-header,
+  .ai-header {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .value-description,
+  .ai-description {
+    text-align: center;
+  }
+
+  .support-process-title,
+  .support-process-subtitle {
+    text-align: center;
+  }
+
+  .support-process-flow {
+    justify-content: center;
+  }
+
+  .certifications-title {
+    text-align: center;
+  }
+
+  .certification-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .interests-title,
+  .timeline-title {
+    text-align: center;
+  }
+}
+
 @media (max-width: 480px) {
   .about-section {
     padding: var(--spacing-2xl) 0;
   }
-  
+
   .biography-block {
     padding: var(--spacing-lg);
   }
-  
+
   .value-card {
     padding: var(--spacing-lg);
   }
-  
+
   .philosophy-card {
     padding: var(--spacing-lg);
   }

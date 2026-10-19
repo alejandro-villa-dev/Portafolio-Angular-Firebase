@@ -1,22 +1,21 @@
 /**
- * FOOTER ULTRA-OPTIMIZADO COMPLETO 100% - footer.component.scss
- * ============================================================
- * Footer completamente responsivo para todas las resoluciones
- * Móvil, Tablet y Desktop - Optimizado para Redmi Pad SE
+ * FOOTER - footer.component.scss
+ *
+ * Diseño responsive en 3 breakpoints (móvil / tablet / desktop) usando los
+ * tokens globales de tipografía y espaciado (src/theme/variables.scss), igual
+ * que el resto de los componentes del sitio.
+ *
+ * CORREGIDO: la versión anterior de este archivo (~1560 líneas) definía su
+ * propia escala de espaciado en miniatura (clamp() con máximos de 0.6-2.5rem,
+ * mucho más chica que la escala global) y apilaba más de 20 media queries para
+ * tablets puntuales ("Redmi Pad SE", "Galaxy Tab A8", "iPad 10.9"...), cada una
+ * sumando padding-bottom extra con !important (hasta +8rem). El resultado real
+ * (visto en pantalla, no solo en el código) era un bloque de espacio vacío
+ * enorme debajo del footer en tablets/desktop y letras notoriamente más chicas
+ * que en el resto del sitio. Esta versión usa un layout simple y estándar.
  */
 
-// ========================================
-// VARIABLES DE ESPACIADO PERFECCIONADAS
-// ========================================
 :host {
-  // Variables ultra-adaptativas para máxima compatibilidad
-  --spacing-xs: clamp(0.2rem, 0.6vw, 0.4rem);
-  --spacing-sm: clamp(0.3rem, 1vw, 0.6rem);
-  --spacing-md: clamp(0.5rem, 1.5vw, 0.8rem);
-  --spacing-lg: clamp(0.7rem, 2vw, 1.2rem);
-  --spacing-xl: clamp(1rem, 2.5vw, 1.8rem);
-  --spacing-xxl: clamp(1.5rem, 3vw, 2.5rem);
-  
   display: block;
   width: 100%;
   flex-shrink: 0;
@@ -26,218 +25,77 @@
 }
 
 // ========================================
-// CONTENEDOR PRINCIPAL - MÁXIMO ESPACIO
+// CONTENEDOR PRINCIPAL
 // ========================================
 .footer {
   background: linear-gradient(
-    135deg, 
-    var(--ion-background-color-secondary) 0%, 
+    135deg,
+    var(--ion-background-color-secondary) 0%,
     var(--ion-background-color-tertiary) 100%
   );
   border-top: 2px solid var(--ion-border-color);
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  flex-shrink: 0;
-  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
-  min-height: auto;
-  
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+
   @media (min-width: 769px) {
     border-top: 3px solid var(--ion-color-primary);
-    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.15);
-  }
-  
-  @media (min-width: 768px) and (max-width: 1024px) {
-    min-height: 400px; // Altura mínima para tablets
-  }
-  
-  @media (min-width: 768px) and (max-width: 1024px) and (max-height: 700px) {
-    min-height: 350px; // Altura reducida para screens pequeños
+    box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.12);
   }
 }
 
 .footer-container {
   max-width: 1200px;
   margin: 0 auto;
-  position: relative;
-  z-index: 2;
-  
-  // MÓVIL PORTRAIT (≤ 480px) - Padding generoso
-  padding: var(--spacing-sm) var(--spacing-xs) calc(var(--spacing-xxl) + 1.5rem) var(--spacing-xs);
-  
-  // MÓVIL LANDSCAPE (481px - 667px) - Más espacio inferior
-  @media (min-width: 481px) and (max-width: 667px) {
-    padding: var(--spacing-sm) var(--spacing-sm) calc(var(--spacing-xxl) + 2rem) var(--spacing-sm);
-  }
-  
-  // TABLET PORTRAIT (668px - 768px) - Padding aumentado
-  @media (min-width: 668px) and (max-width: 768px) {
-    padding: var(--spacing-md) var(--spacing-sm) calc(var(--spacing-xxl) + 4rem) var(--spacing-sm);
-  }
-  
-  // TABLETS MEDIANAS (769px - 900px) - PADDING EXTRA
-  @media (min-width: 769px) and (max-width: 900px) {
-    padding: var(--spacing-lg) var(--spacing-md) calc(var(--spacing-xxl) + 5rem) var(--spacing-md);
-  }
-  
-  // REDMI PAD SE y tablets similares (901px - 1024px) - PADDING MÁXIMO
-  @media (min-width: 901px) and (max-width: 1024px) {
-    padding: var(--spacing-lg) var(--spacing-md) calc(var(--spacing-xxl) + 5.5rem) var(--spacing-md);
-  }
-  
-  // TABLETS LANDSCAPE CON ALTURA LIMITADA - PADDING CRÍTICO
-  @media (min-width: 769px) and (max-width: 1024px) and (max-height: 768px) {
-    padding: var(--spacing-md) var(--spacing-sm) calc(var(--spacing-xxl) + 6rem) var(--spacing-sm);
-  }
-  
-  // TABLETS con altura muy limitada (≤ 800px)
-  @media (min-width: 769px) and (max-height: 800px) {
-    padding: var(--spacing-md) var(--spacing-sm) calc(var(--spacing-xxl) + 6.5rem) var(--spacing-sm);
-  }
-  
-  // TABLETS con altura extremadamente limitada (≤ 700px)
-  @media (min-width: 769px) and (max-height: 700px) {
-    padding: var(--spacing-sm) var(--spacing-sm) calc(var(--spacing-xxl) + 7rem) var(--spacing-sm);
-  }
-  
-  // REDMI PAD SE específico y tablets grandes landscape
-  @media (min-width: 1200px) and (max-height: 900px) {
-    padding: var(--spacing-lg) var(--spacing-md) calc(var(--spacing-xxl) + 5rem) var(--spacing-md);
-  }
-  
-  // Redmi Pad SE y tablets con resoluciones similares
-  @media (min-width: 1200px) and (max-width: 1300px) and (max-height: 850px) {
-    padding: var(--spacing-lg) var(--spacing-md) calc(var(--spacing-xxl) + 6rem) var(--spacing-md);
-  }
-  
-  // DESKTOP PEQUEÑO (1025px - 1199px)
-  @media (min-width: 1025px) and (max-width: 1199px) and (min-height: 801px) {
-    padding: var(--spacing-lg) var(--spacing-md) calc(var(--spacing-xxl) + 2rem) var(--spacing-md);
-  }
-  
-  // DESKTOP GRANDE (≥ 1200px)
-  @media (min-width: 1200px) and (min-height: 901px) {
-    padding: var(--spacing-xl) var(--spacing-lg) calc(var(--spacing-xxl) + 1.5rem) var(--spacing-lg);
+  padding: var(--spacing-xl) var(--spacing-md) var(--spacing-lg);
+
+  @media (min-width: 768px) {
+    padding: var(--spacing-2xl) var(--spacing-lg) var(--spacing-xl);
   }
 }
 
 // ========================================
-// GRID PRINCIPAL - INTELIGENTE
+// GRID PRINCIPAL
 // ========================================
 .footer-main {
   display: grid;
-  gap: var(--spacing-lg);
-  margin-bottom: var(--spacing-lg);
-  
-  // MÓVIL - 1 columna
   grid-template-columns: 1fr;
-  
-  // MÓVIL LANDSCAPE - 2 columnas compactas
-  @media (min-width: 481px) and (max-width: 667px) and (orientation: landscape) {
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+
+  // Tablet: 2 columnas, la info personal ocupa todo el ancho arriba
+  @media (min-width: 768px) and (max-width: 1023px) {
     grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-md);
-    margin-bottom: var(--spacing-md);
-    
+    gap: var(--spacing-xl);
+
     .personal-info {
       grid-column: 1 / -1;
     }
   }
-  
-  // TABLET PORTRAIT - 2 columnas balanceadas
-  @media (min-width: 668px) and (max-width: 768px) {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-md);
-    margin-bottom: var(--spacing-md);
-    
-    .personal-info {
-      grid-column: 1 / -1;
-    }
-  }
-  
-  // TABLETS MEDIANAS (769px - 900px) - Layout optimizado
-  @media (min-width: 769px) and (max-width: 900px) {
-    grid-template-columns: 1.5fr 1fr 1fr;
-    gap: var(--spacing-sm);
-    margin-bottom: var(--spacing-sm);
-    
-    .contact-direct {
-      grid-column: 2 / -1;
-    }
-  }
-  
-  // REDMI PAD SE y tablets grandes (901px - 1024px)
-  @media (min-width: 901px) and (max-width: 1024px) {
-    grid-template-columns: 1.8fr 1fr 1fr 1fr;
-    gap: var(--spacing-sm);
-    margin-bottom: var(--spacing-sm);
-  }
-  
-  // Grid más compacto para aprovechar el espacio horizontal en Redmi Pad SE
-  @media (min-width: 1200px) and (max-width: 1300px) and (max-height: 850px) {
-    grid-template-columns: 1.6fr 1fr 1fr 1fr;
-    gap: var(--spacing-sm);
-    margin-bottom: var(--spacing-sm);
-  }
-  
-  // TABLETS CON ALTURA LIMITADA - Layout compacto
-  @media (min-width: 769px) and (max-width: 1024px) and (max-height: 700px) {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
-    gap: var(--spacing-xs);
-    margin-bottom: var(--spacing-xs);
-    
-    .personal-info {
-      grid-column: 1 / -1;
-    }
-    
-    .navigation {
-      grid-row: 2;
-      grid-column: 1;
-    }
-    
-    .quick-links {
-      grid-row: 2;
-      grid-column: 2;
-    }
-    
-    .contact-direct {
-      grid-row: 2;
-      grid-column: 1 / -1;
-      margin-top: var(--spacing-xs);
-    }
-  }
-  
-  // DESKTOP - 4 columnas completas
-  @media (min-width: 1025px) {
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: var(--spacing-lg);
-    margin-bottom: var(--spacing-lg);
+
+  // Desktop: 4 columnas, la primera un poco más ancha para la info personal
+  @media (min-width: 1024px) {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: var(--spacing-xl);
   }
 }
 
 .footer-section {
   display: flex;
   flex-direction: column;
-  min-height: fit-content;
 }
 
 // ========================================
-// INFORMACIÓN PERSONAL - ESCALABLE
+// INFORMACIÓN PERSONAL
 // ========================================
 .section-header {
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
   margin-bottom: var(--spacing-sm);
-  
-  @media (min-width: 769px) and (max-width: 1024px) and (max-height: 700px) {
-    margin-bottom: var(--spacing-xs);
-  }
 }
 
 .brand-logo {
-  width: clamp(24px, 3.5vw, 36px);
-  height: clamp(24px, 3.5vw, 36px);
+  width: 40px;
+  height: 40px;
   background: linear-gradient(135deg, var(--ion-color-primary), var(--ion-color-accent));
   border-radius: var(--border-radius-md);
   display: flex;
@@ -247,7 +105,7 @@
 }
 
 .brand-icon {
-  font-size: clamp(12px, 2vw, 18px);
+  font-size: 1.25rem;
   color: white;
 }
 
@@ -257,44 +115,26 @@
 }
 
 .brand-name {
-  font-size: clamp(0.75rem, 2vw, 0.95rem);
+  font-size: var(--font-size-lg);
   font-weight: 700;
   color: var(--ion-text-color);
   margin: 0 0 2px 0;
-  line-height: 1.1;
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: clamp(0.8rem, 1.8vw, 0.9rem);
-  }
+  line-height: 1.25;
 }
 
 .brand-title {
-  font-size: clamp(0.6rem, 1.6vw, 0.8rem);
+  font-size: var(--font-size-sm);
   color: var(--ion-color-primary);
   font-weight: 600;
   margin: 0;
-  line-height: 1.1;
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: clamp(0.65rem, 1.5vw, 0.75rem);
-  }
+  line-height: 1.3;
 }
 
 .brand-description {
-  font-size: clamp(0.65rem, 1.6vw, 0.8rem);
+  font-size: var(--font-size-sm);
   color: var(--ion-text-color-secondary);
-  line-height: 1.25;
-  margin: 0 0 var(--spacing-sm) 0;
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: clamp(0.7rem, 1.4vw, 0.75rem);
-    margin-bottom: var(--spacing-xs);
-  }
-  
-  @media (min-width: 769px) and (max-width: 1024px) and (max-height: 700px) {
-    font-size: 0.7rem;
-    margin-bottom: 4px;
-  }
+  line-height: 1.5;
+  margin: var(--spacing-sm) 0;
 }
 
 .status-message {
@@ -308,47 +148,29 @@
 }
 
 .status-icon {
-  font-size: clamp(9px, 1.5vw, 12px);
+  font-size: 0.85rem;
   color: var(--ion-color-accent);
   animation: pulse 2s ease-in-out infinite;
 }
 
 .status-text {
-  font-size: clamp(0.6rem, 1.4vw, 0.7rem);
+  font-size: var(--font-size-xs);
   color: var(--ion-text-color);
   font-weight: 500;
-  line-height: 1.2;
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: clamp(0.65rem, 1.3vw, 0.7rem);
-  }
 }
 
 // ========================================
-// TÍTULOS DE SECCIÓN - ESCALABLES
+// TÍTULOS DE SECCIÓN, NAVEGACIÓN Y CONTACTO
 // ========================================
 .section-title {
-  font-size: clamp(0.7rem, 1.6vw, 0.82rem);
+  font-size: var(--font-size-base);
   font-weight: 700;
   color: var(--ion-text-color);
   margin: 0 0 var(--spacing-sm) 0;
-  border-bottom: 1px solid var(--ion-color-primary);
   padding-bottom: var(--spacing-xs);
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: clamp(0.72rem, 1.5vw, 0.8rem);
-    margin-bottom: var(--spacing-xs);
-  }
-  
-  @media (min-width: 769px) and (max-width: 1024px) and (max-height: 700px) {
-    font-size: 0.7rem;
-    margin-bottom: 6px;
-  }
+  border-bottom: 1px solid var(--ion-color-primary);
 }
 
-// ========================================
-// LISTAS DE NAVEGACIÓN - PERFECTAS
-// ========================================
 .nav-list,
 .quick-list {
   list-style: none;
@@ -357,17 +179,13 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
-  
-  @media (min-width: 769px) and (max-width: 1024px) and (max-height: 700px) {
-    gap: 3px;
-  }
 }
 
 .nav-link,
 .quick-link {
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs);
+  gap: var(--spacing-sm);
   padding: var(--spacing-xs);
   background: transparent;
   border: none;
@@ -377,18 +195,8 @@
   transition: all var(--transition-normal);
   text-align: left;
   width: 100%;
-  font-size: clamp(0.6rem, 1.4vw, 0.72rem);
-  line-height: 1.2;
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: clamp(0.65rem, 1.3vw, 0.7rem);
-  }
-  
-  @media (min-width: 769px) and (max-width: 1024px) and (max-height: 700px) {
-    padding: 3px var(--spacing-xs);
-    font-size: 0.62rem;
-  }
-  
+  font-size: var(--font-size-sm);
+
   &:hover {
     background: var(--ion-background-color);
     color: var(--ion-color-primary);
@@ -398,12 +206,8 @@
 
 .nav-icon,
 .quick-icon {
-  font-size: clamp(9px, 1.5vw, 12px);
+  font-size: 1rem;
   flex-shrink: 0;
-  
-  @media (min-width: 769px) and (max-width: 1024px) and (max-height: 700px) {
-    font-size: 9px;
-  }
 }
 
 .nav-label,
@@ -411,94 +215,56 @@
   font-weight: 500;
 }
 
-// ========================================
-// CONTACTO DIRECTO - OPTIMIZADO
-// ========================================
 .contact-methods {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
-  
-  @media (min-width: 769px) and (max-width: 1024px) and (max-height: 700px) {
-    gap: 3px;
-  }
 }
 
 .contact-item {
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs);
+  gap: var(--spacing-sm);
   padding: var(--spacing-xs);
   border-radius: var(--border-radius-sm);
-  transition: all var(--transition-normal);
-  
-  @media (min-width: 769px) and (max-width: 1024px) and (max-height: 700px) {
-    padding: 3px var(--spacing-xs);
-  }
-  
+  transition: background-color var(--transition-normal);
+
   &:hover {
     background: var(--ion-background-color);
   }
 }
 
 .contact-icon {
-  font-size: clamp(9px, 1.5vw, 12px);
+  font-size: 1rem;
   color: var(--ion-color-primary);
   flex-shrink: 0;
-  
-  @media (min-width: 769px) and (max-width: 1024px) and (max-height: 700px) {
-    font-size: 9px;
-  }
 }
 
 .contact-text {
-  font-size: clamp(0.6rem, 1.4vw, 0.72rem);
+  font-size: var(--font-size-sm);
   color: var(--ion-text-color-secondary);
   cursor: pointer;
   transition: color var(--transition-normal);
-  line-height: 1.2;
-  word-break: break-all;
-  
-  @media (min-width: 481px) {
-    word-break: normal;
-  }
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: clamp(0.65rem, 1.3vw, 0.7rem);
-  }
-  
-  @media (min-width: 769px) and (max-width: 1024px) and (max-height: 700px) {
-    font-size: 0.62rem;
-  }
-  
+  word-break: break-word;
+
   &:hover {
     color: var(--ion-color-primary);
   }
 }
 
 // ========================================
-// ACORDEÓN DE DESARROLLO - COMPACTO
+// ACORDEÓN "SOBRE EL DESARROLLO"
 // ========================================
 .footer-development {
   background: linear-gradient(
-    135deg, 
-    rgba(var(--ion-color-primary-rgb), 0.05) 0%,
-    rgba(var(--ion-color-secondary-rgb), 0.03) 100%
+    135deg,
+    rgba(var(--ion-color-primary-rgb), 0.06) 0%,
+    rgba(var(--ion-color-primary-rgb), 0.02) 100%
   );
   border: 1px solid var(--ion-border-color-secondary);
   border-radius: var(--border-radius-md);
   padding: var(--spacing-sm);
-  margin-bottom: var(--spacing-sm);
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    padding: var(--spacing-xs);
-    margin-bottom: var(--spacing-xs);
-  }
-  
-  @media (max-width: 768px) {
-    padding: var(--spacing-xs);
-    margin-bottom: var(--spacing-xs);
-  }
+  margin-bottom: var(--spacing-lg);
 }
 
 .development-toggle {
@@ -510,21 +276,10 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  transition: all var(--transition-normal);
   border-radius: var(--border-radius-sm);
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    padding: var(--spacing-xs);
-  }
-  
-  @media (max-width: 480px) {
-    padding: var(--spacing-xs);
-  }
-  
-  &:hover {
-    background: var(--ion-background-color);
-  }
-  
+  transition: background-color var(--transition-normal);
+
+  &:hover,
   &.expanded {
     background: var(--ion-background-color);
   }
@@ -538,94 +293,54 @@
 }
 
 .development-icon {
-  font-size: clamp(12px, 2.2vw, 16px);
+  font-size: 1.1rem;
   color: var(--ion-color-primary);
   flex-shrink: 0;
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: clamp(13px, 2vw, 15px);
-  }
 }
 
 .development-title {
-  font-size: clamp(0.7rem, 1.6vw, 0.82rem);
+  font-size: var(--font-size-sm);
   font-weight: 600;
   color: var(--ion-color-primary);
-  line-height: 1.2;
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: clamp(0.72rem, 1.5vw, 0.78rem);
-  }
+  line-height: 1.3;
 }
 
 .toggle-icon {
-  font-size: clamp(10px, 1.8vw, 14px);
+  font-size: 1rem;
   color: var(--ion-color-primary);
   transition: transform var(--transition-normal);
   flex-shrink: 0;
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: clamp(11px, 1.7vw, 13px);
-  }
 }
 
 .development-toggle.expanded .toggle-icon {
   transform: rotate(180deg);
 }
 
-// Contenido del acordeón
 .accordion-content {
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.3s ease-out;
-  
+
   &.expanded {
-    max-height: 400px;
+    max-height: 600px; // Suficiente para el contenido real, sin necesitar scroll
     transition: max-height 0.4s ease-in;
-    
-    @media (min-width: 769px) and (max-width: 1024px) and (max-height: 700px) {
-      max-height: 250px;
-    }
-    
-    // Comprimir acordeón en tablets para ahorrar espacio
-    @media (min-width: 769px) and (max-width: 1400px) and (orientation: landscape) {
-      max-height: 200px;
-      overflow-y: auto;
-    }
   }
 }
 
 .development-content {
   padding: 0;
-  
+
   &.expanded {
     padding: var(--spacing-sm) 0 0 0;
-    
-    @media (min-width: 769px) and (max-width: 1024px) {
-      padding: var(--spacing-xs) 0 0 0;
-    }
   }
 }
 
 .development-description {
-  font-size: clamp(0.6rem, 1.4vw, 0.8rem);
-  line-height: 1.3;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
   color: var(--ion-text-color-secondary);
   margin: 0 0 var(--spacing-md) 0;
-  text-align: justify;
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: clamp(0.62rem, 1.3vw, 0.7rem);
-    margin: 0 0 var(--spacing-xs) 0;
-    line-height: 1.25;
-  }
-  
-  // Hacer el texto del acordeón más compacto en tablets
-  @media (min-width: 769px) and (max-width: 1400px) and (orientation: landscape) {
-    margin-bottom: var(--spacing-xs);
-    line-height: 1.2;
-  }
-  
+
   strong {
     color: var(--ion-color-primary);
     font-weight: 600;
@@ -636,37 +351,16 @@
   display: grid;
   gap: var(--spacing-sm);
   margin-bottom: var(--spacing-md);
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    gap: 3px;
-    margin-bottom: var(--spacing-xs);
-  }
-  
-  // Comprimir puntos en tablets
-  @media (min-width: 769px) and (max-width: 1400px) and (orientation: landscape) {
-    gap: 2px;
-    margin-bottom: var(--spacing-xs);
-  }
 }
 
 .point {
   display: flex;
   align-items: flex-start;
   gap: var(--spacing-xs);
-  font-size: clamp(0.58rem, 1.3vw, 0.7rem);
-  line-height: 1.25;
+  font-size: var(--font-size-sm);
+  line-height: 1.45;
   color: var(--ion-text-color-secondary);
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: clamp(0.6rem, 1.2vw, 0.65rem);
-    line-height: 1.2;
-  }
-  
-  // Comprimir líneas en tablets
-  @media (min-width: 769px) and (max-width: 1400px) and (orientation: landscape) {
-    line-height: 1.1;
-  }
-  
+
   strong {
     color: var(--ion-text-color);
     font-weight: 600;
@@ -674,43 +368,26 @@
 }
 
 .point-icon {
-  font-size: clamp(7px, 1vw, 10px);
-  color: var(--ion-color-success);
+  font-size: 0.9rem;
+  color: var(--ion-color-accent);
   margin-top: 2px;
   flex-shrink: 0;
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: 8px;
-    margin-top: 1px;
-  }
 }
 
 .development-conclusion {
-  padding: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
   background: rgba(var(--ion-color-primary-rgb), 0.08);
   border-left: 3px solid var(--ion-color-primary);
   border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
-  font-size: clamp(0.58rem, 1.3vw, 0.7rem);
-  line-height: 1.3;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
   color: var(--ion-text-color-secondary);
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    padding: var(--spacing-xs);
-    font-size: clamp(0.6rem, 1.2vw, 0.65rem);
-    line-height: 1.25;
-  }
-  
-  // Comprimir conclusión en tablets
-  @media (min-width: 769px) and (max-width: 1400px) and (orientation: landscape) {
-    padding: var(--spacing-xs);
-    line-height: 1.2;
-  }
-  
+
   em {
     font-style: italic;
     color: var(--ion-text-color);
   }
-  
+
   strong {
     color: var(--ion-color-primary);
     font-weight: 600;
@@ -718,55 +395,29 @@
 }
 
 // ========================================
-// FOOTER INFERIOR - PERFECTO
+// FOOTER INFERIOR (tech stack / redes / copyright)
 // ========================================
 .footer-bottom {
   display: grid;
   align-items: center;
-  padding-top: var(--spacing-sm);
-  border-top: 1px solid var(--ion-border-color);
-  gap: var(--spacing-sm);
-  
-  // Desktop - 3 columnas
   grid-template-columns: 1fr auto 1fr;
-  
-  // Tablet - 3 columnas más compactas
-  @media (min-width: 769px) and (max-width: 1024px) {
-    gap: var(--spacing-xs);
-    padding-top: var(--spacing-xs);
-  }
-  
-  // Footer bottom más compacto en Redmi Pad SE
-  @media (min-width: 1200px) and (max-width: 1300px) and (max-height: 850px) {
-    gap: var(--spacing-xs);
-    padding-top: var(--spacing-xs);
-    padding-bottom: var(--spacing-xl);
-  }
-  
-  // Asegurar que el footer bottom tenga espacio suficiente en tablets
-  @media (min-width: 769px) and (max-width: 1400px) and (orientation: landscape) {
-    padding-bottom: var(--spacing-lg);
-    margin-bottom: var(--spacing-lg);
-  }
-  
-// Tablet y móvil - 1 columna centrado
-  @media (max-width: 768px) {
+  gap: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--ion-border-color);
+
+  @media (max-width: 767px) {
     grid-template-columns: 1fr;
     text-align: center;
-    gap: var(--spacing-xs);
-    padding-top: var(--spacing-xs);
+    gap: var(--spacing-sm);
   }
 }
 
-// ========================================
-// INFORMACIÓN TÉCNICA - VISIBLE
-// ========================================
 .footer-tech {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
-  
-  @media (max-width: 768px) {
+
+  @media (max-width: 767px) {
     order: 3;
     align-items: center;
   }
@@ -775,91 +426,53 @@
 .tech-info {
   display: flex;
   align-items: center;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-xs);
   flex-wrap: wrap;
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    gap: var(--spacing-xs);
-  }
-  
-  @media (max-width: 768px) {
+
+  @media (max-width: 767px) {
     justify-content: center;
   }
 }
 
 .tech-label {
-  font-size: clamp(0.6rem, 1.4vw, 0.72rem);
+  font-size: var(--font-size-xs);
   color: var(--ion-text-color-secondary);
   font-weight: 500;
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: clamp(0.65rem, 1.3vw, 0.7rem);
-  }
-  
-  // Tech info más compacta en Redmi Pad SE
-  @media (min-width: 1200px) and (max-width: 1300px) and (max-height: 850px) {
-    font-size: 0.68rem;
-  }
 }
 
 .tech-stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.15rem;
+  gap: 0.25rem;
 }
 
 .tech-item {
-  font-size: clamp(0.6rem, 1.4vw, 0.72rem);
+  font-size: var(--font-size-xs);
   color: var(--ion-color-primary);
   font-weight: 600;
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: clamp(0.65rem, 1.3vw, 0.7rem);
-  }
-  
-  // Tech info más compacta en Redmi Pad SE
-  @media (min-width: 1200px) and (max-width: 1300px) and (max-height: 850px) {
-    font-size: 0.68rem;
-  }
 }
 
-// ========================================
-// CONTROLES Y REDES SOCIALES - PERFECTOS
-// ========================================
 .footer-controls {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--spacing-sm);
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    gap: var(--spacing-xs);
-  }
-  
-  @media (max-width: 768px) {
+  flex-wrap: wrap;
+
+  @media (max-width: 767px) {
     order: 1;
-    justify-content: center;
-    gap: var(--spacing-xs);
-  }
-  
-  @media (max-width: 480px) {
-    flex-wrap: wrap;
   }
 }
 
 .social-links {
   display: flex;
   gap: var(--spacing-xs);
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    gap: 5px;
-  }
 }
 
 .social-link {
-  width: clamp(24px, 3.5vw, 30px);
-  height: clamp(24px, 3.5vw, 30px);
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  border: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -867,67 +480,23 @@
   transition: all var(--transition-normal);
   background: var(--ion-background-color);
   border: 1px solid var(--ion-border-color);
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    width: clamp(26px, 3vw, 28px);
-    height: clamp(26px, 3vw, 28px);
-  }
-  
-  // Controles sociales más pequeños en Redmi Pad SE
-  @media (min-width: 1200px) and (max-width: 1300px) and (max-height: 850px) {
-    width: 26px;
-    height: 26px;
-  }
-  
+
   &:hover {
     transform: translateY(-2px);
     box-shadow: var(--ion-box-shadow);
   }
-  
-  &.linkedin:hover {
-    background: #0077B5;
-    border-color: #0077B5;
-    .social-icon { color: white; }
-  }
 
-  &.github:hover {
-    background: #333333;
-    border-color: #333333;
-    .social-icon { color: white; }
-  }
-
-  &.email:hover {
-    background: var(--ion-color-primary);
-    border-color: var(--ion-color-primary);
-    .social-icon { color: white; }
-  }
-  
-  &.whatsapp:hover {
-    background: #25D366;
-    border-color: #25D366;
-    .social-icon { color: white; }
-  }
-  
-  &.phone:hover {
-    background: var(--ion-color-accent);
-    border-color: var(--ion-color-accent);
-    .social-icon { color: white; }
-  }
+  &.linkedin:hover { background: #0077B5; border-color: #0077B5; .social-icon { color: white; } }
+  &.github:hover { background: #333333; border-color: #333333; .social-icon { color: white; } }
+  &.email:hover { background: var(--ion-color-primary); border-color: var(--ion-color-primary); .social-icon { color: white; } }
+  &.whatsapp:hover { background: #25D366; border-color: #25D366; .social-icon { color: white; } }
+  &.phone:hover { background: var(--ion-color-accent); border-color: var(--ion-color-accent); .social-icon { color: white; } }
 }
 
 .social-icon {
-  font-size: clamp(9px, 1.6vw, 12px);
+  font-size: 1rem;
   color: var(--ion-text-color-secondary);
   transition: color var(--transition-normal);
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: clamp(10px, 1.5vw, 11px);
-  }
-  
-  // Iconos más pequeños en Redmi Pad SE
-  @media (min-width: 1200px) and (max-width: 1300px) and (max-height: 850px) {
-    font-size: 10px;
-  }
 }
 
 .theme-toggle-footer {
@@ -941,16 +510,7 @@
   cursor: pointer;
   transition: all var(--transition-normal);
   color: var(--ion-text-color-secondary);
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    padding: 4px var(--spacing-xs);
-  }
-  
-  // Theme toggle más compacto en Redmi Pad SE
-  @media (min-width: 1200px) and (max-width: 1300px) and (max-height: 850px) {
-    padding: 4px 6px;
-  }
-  
+
   &:hover {
     background: var(--ion-background-color-secondary);
     border-color: var(--ion-color-primary);
@@ -960,50 +520,25 @@
 }
 
 .theme-icon {
-  font-size: clamp(9px, 1.6vw, 12px);
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: clamp(10px, 1.5vw, 11px);
-  }
-  
-  // Icono más pequeño en Redmi Pad SE
-  @media (min-width: 1200px) and (max-width: 1300px) and (max-height: 850px) {
-    font-size: 10px;
-  }
+  font-size: 1rem;
 }
 
 .theme-label {
-  font-size: clamp(0.6rem, 1.4vw, 0.72rem);
+  font-size: var(--font-size-xs);
   font-weight: 500;
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: clamp(0.65rem, 1.3vw, 0.7rem);
-  }
-  
-  // Label más pequeño en Redmi Pad SE
-  @media (min-width: 1200px) and (max-width: 1300px) and (max-height: 850px) {
-    font-size: 0.65rem;
-  }
-  
+
   @media (max-width: 480px) {
     display: none;
   }
 }
 
-// ========================================
-// COPYRIGHT - SIEMPRE VISIBLE
-// ========================================
 .footer-copyright {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
   text-align: right;
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    gap: 3px;
-  }
-  
-  @media (max-width: 768px) {
+
+  @media (max-width: 767px) {
     order: 2;
     text-align: center;
   }
@@ -1012,29 +547,14 @@
 .copyright-text {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: var(--spacing-xs);
-  font-size: clamp(0.6rem, 1.4vw, 0.72rem);
+  font-size: var(--font-size-sm);
   color: var(--ion-text-color);
   font-weight: 600;
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: clamp(0.65rem, 1.3vw, 0.7rem);
-    gap: 3px;
-  }
-  
-  // Copyright más compacto pero visible en Redmi Pad SE
-  @media (min-width: 1200px) and (max-width: 1300px) and (max-height: 850px) {
-    font-size: 0.7rem;
-    gap: 4px;
-  }
-  
-  @media (max-width: 768px) {
+
+  @media (max-width: 767px) {
     justify-content: center;
-  }
-  
-  @media (max-width: 480px) {
-    flex-wrap: wrap;
-    gap: 3px;
   }
 }
 
@@ -1050,28 +570,14 @@
 .copyright-details {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: var(--spacing-xs);
-  font-size: clamp(0.55rem, 1.2vw, 0.65rem);
+  font-size: var(--font-size-xs);
   color: var(--ion-text-color-secondary);
-  
-  @media (min-width: 769px) and (max-width: 1024px) {
-    font-size: clamp(0.58rem, 1.1vw, 0.62rem);
-    gap: 3px;
-  }
-  
-  // Copyright details más compacto en Redmi Pad SE
-  @media (min-width: 1200px) and (max-width: 1300px) and (max-height: 850px) {
-    font-size: 0.62rem;
-    gap: 4px;
-  }
-  
-  @media (max-width: 768px) {
+  flex-wrap: wrap;
+
+  @media (max-width: 767px) {
     justify-content: center;
-  }
-  
-  @media (max-width: 480px) {
-    flex-wrap: wrap;
-    gap: 3px;
   }
 }
 
@@ -1084,480 +590,77 @@
 // ANIMACIONES
 // ========================================
 @keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }
 
 // ========================================
-// OPTIMIZACIONES ADICIONALES PARA TABLETS PROBLEMÁTICAS
+// ACCESIBILIDAD
 // ========================================
-
-// Cualquier tablet en landscape con problemas de corte
-@media (min-width: 769px) and (max-width: 1400px) and (orientation: landscape) {
-  .footer-container {
-    // Padding inferior mínimo garantizado para tablets
-    padding-bottom: calc(var(--spacing-xxl) + 5rem) !important;
-    
-    // En casos de altura muy limitada, aumentar aún más
-    @media (max-height: 800px) {
-      padding-bottom: calc(var(--spacing-xxl) + 6rem) !important;
-    }
-    
-    @media (max-height: 700px) {
-      padding-bottom: calc(var(--spacing-xxl) + 7rem) !important;
-    }
-    
-    @media (max-height: 600px) {
-      padding-bottom: calc(var(--spacing-xxl) + 8rem) !important;
-    }
-  }
-}
-
-// ========================================
-// OPTIMIZACIONES ESPECÍFICAS REDMI PAD SE
-// ========================================
-
-// Tablets Samsung Galaxy Tab A8 y similares (1280x800)
-@media (min-width: 1280px) and (max-height: 800px) {
-  .footer-container {
-    padding: var(--spacing-lg) var(--spacing-md) calc(var(--spacing-xxl) + 3.5rem) var(--spacing-md) !important;
-  }
-}
-
-// iPad 10.9" y tablets similares (1080x810)
-@media (min-width: 1080px) and (max-height: 810px) {
-  .footer-container {
-    padding: var(--spacing-md) var(--spacing-sm) calc(var(--spacing-xxl) + 4rem) var(--spacing-sm) !important;
-  }
-}
-
-// Tablets Lenovo y Huawei (1920x1200 landscape)
-@media (min-width: 1920px) and (max-height: 1200px) {
-  .footer-container {
-    padding: var(--spacing-xl) var(--spacing-lg) calc(var(--spacing-xxl) + 3rem) var(--spacing-lg) !important;
-  }
-}
-
-// ========================================
-// OPTIMIZACIONES PARA TABLETS PEQUEÑAS
-// ========================================
-
-// Tablets 8-9 pulgadas en landscape (1024x600-768)
-@media (min-width: 1024px) and (max-height: 768px) {
-  .footer-container {
-    padding: var(--spacing-xs) var(--spacing-sm) calc(var(--spacing-xl) + 3.5rem) var(--spacing-sm) !important;
-  }
-  
-  .footer-main {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-xs);
-    margin-bottom: var(--spacing-xs);
-    
-    .personal-info {
-      grid-column: 1 / -1;
-    }
-    
-    .navigation {
-      grid-column: 1;
-    }
-    
-    .quick-links {
-      grid-column: 2;
-    }
-    
-    .contact-direct {
-      grid-column: 1 / -1;
-    }
-  }
-  
-  .brand-name {
-    font-size: 0.78rem;
-  }
-  
-  .brand-title {
-    font-size: 0.65rem;
-  }
-  
-  .brand-description {
-    font-size: 0.68rem;
-    margin-bottom: 6px;
-  }
-  
-  .section-title {
-    font-size: 0.7rem;
-    margin-bottom: 6px;
-  }
-  
-  .nav-link,
-  .quick-link {
-    padding: 2px var(--spacing-xs);
-    font-size: 0.6rem;
-  }
-  
-  .contact-text {
-    font-size: 0.6rem;
-  }
-  
-  .development-description,
-  .development-points,
-  .development-conclusion {
-    font-size: 0.58rem;
-    line-height: 1.2;
-  }
-  
-  .tech-label,
-  .tech-item {
-    font-size: 0.6rem;
-  }
-  
-  .copyright-text {
-    font-size: 0.6rem;
-  }
-  
-  .copyright-details {
-    font-size: 0.55rem;
-  }
-}
-
-// ========================================
-// OPTIMIZACIONES PARA ALTURA MUY LIMITADA
-// ========================================
-
-// Cualquier dispositivo con altura muy limitada (≤ 600px)
-@media (max-height: 600px) {
-  .footer-container {
-    padding-bottom: calc(var(--spacing-xxl) + 3rem) !important;
-  }
-  
-  .footer-development {
-    margin-bottom: 6px;
-  }
-  
-  .footer-bottom {
-    padding-top: 6px;
-    gap: 6px;
-  }
-  
-  .accordion-content.expanded {
-    max-height: 200px;
-  }
-  
-  .development-points {
-    gap: 2px;
-  }
-  
-  .point {
-    font-size: 0.55rem;
-    line-height: 1.1;
-  }
-  
-  .development-conclusion {
-    padding: var(--spacing-xs);
-    font-size: 0.55rem;
-  }
-}
-
-// Altura extremadamente limitada (≤ 500px)
-@media (max-height: 500px) {
-  .footer-container {
-    padding-bottom: calc(var(--spacing-xxl) + 2.5rem) !important;
-  }
-  
-  .footer-main {
-    grid-template-columns: 1fr 1fr !important;
-    gap: 4px;
-    margin-bottom: 4px;
-    
-    .personal-info {
-      grid-column: 1 / -1;
-    }
-  }
-  
-  .section-header {
-    margin-bottom: 4px;
-  }
-  
-  .brand-description {
-    margin-bottom: 4px;
-    font-size: 0.6rem;
-  }
-  
-  .status-message {
-    padding: 2px 4px;
-  }
-  
-  .section-title {
-    font-size: 0.6rem;
-    margin-bottom: 4px;
-  }
-  
-  .nav-link,
-  .quick-link {
-    padding: 1px 4px;
-    font-size: 0.55rem;
-  }
-  
-  .contact-item {
-    padding: 1px 4px;
-  }
-  
-  .contact-text {
-    font-size: 0.55rem;
-  }
-  
-  .development-toggle {
-    padding: 4px;
-  }
-  
-  .development-title {
-    font-size: 0.6rem;
-  }
-  
-  .accordion-content.expanded {
-    max-height: 150px;
-  }
-  
-  .theme-toggle-footer {
-    padding: 2px 4px;
-  }
-  
-  .theme-label {
-    display: none;
-  }
-  
-  .social-link {
-    width: 22px;
-    height: 22px;
-  }
-  
-  .social-icon {
-    font-size: 8px;
-  }
-  
-  .theme-icon {
-    font-size: 8px;
-  }
-}
-
-// ========================================
-// SEGURIDAD ADICIONAL - PADDING MÍNIMO GARANTIZADO
-// ========================================
-
-// Para cualquier tablet que aún tenga problemas
-@media (min-width: 768px) and (max-width: 1024px) {
-  .footer {
-    // Asegurar que el footer tenga un margin-bottom mínimo
-    margin-bottom: env(safe-area-inset-bottom, 0px);
-    
-    // Padding adicional para seguridad
-    &::after {
-      content: "";
-      display: block;
-      height: 2rem;
-      width: 100%;
-    }
-  }
-}
-
-// ========================================
-// FALLBACK PARA CASOS EXTREMOS
-// ========================================
-
-// Si todo lo demás falla, aplicar padding extra universal para tablets
-@media (min-device-width: 768px) and (max-device-width: 1024px) {
-  .footer-container {
-    // Fallback universal para tablets
-    min-height: calc(100vh - 200px);
-    padding-bottom: 8rem !important;
-  }
-  
-  // Asegurar que el contenido se vea completo
-  .footer-bottom {
-    position: relative;
-    margin-bottom: 3rem;
-  }
-  
-  // Último recurso: forzar scroll si es necesario
-  .footer {
-    overflow-y: auto;
-    max-height: calc(100vh - 60px); // 60px para el header
-  }
-}
-
-// ========================================
-// OPTIMIZACIÓN PARA VIEWPORT ESPECÍFICO
-// ========================================
-
-// Para viewports específicos donde se detecta el problema
-@media (min-width: 1024px) and (min-height: 768px) and (max-height: 820px) {
-  .footer-container {
-    padding-bottom: calc(var(--spacing-xxl) + 7rem) !important;
-  }
-}
-
-@media (min-width: 768px) and (min-height: 1024px) and (max-height: 1100px) {
-  .footer-container {
-    padding-bottom: calc(var(--spacing-xxl) + 4.5rem) !important;
-  }
-}
-
-// ========================================
-// FALLBACKS Y COMPATIBILIDAD
-// ========================================
-
-// Fallback para navegadores que no soportan clamp()
-@supports not (font-size: clamp(1rem, 2vw, 1.5rem)) {
-  .brand-name {
-    font-size: 0.85rem;
-  }
-  
-  .brand-title {
-    font-size: 0.7rem;
-  }
-  
-  .brand-description {
-    font-size: 0.75rem;
-  }
-  
-  .section-title {
-    font-size: 0.75rem;
-  }
-  
-  .nav-link,
-  .quick-link,
-  .contact-text {
-    font-size: 0.65rem;
-  }
-  
-  .development-title {
-    font-size: 0.75rem;
-  }
-  
-  .tech-label,
-  .tech-item {
-    font-size: 0.65rem;
-  }
-  
-  .copyright-text {
-    font-size: 0.65rem;
-  }
-  
-  .copyright-details {
-    font-size: 0.6rem;
-  }
-  
-  .social-link {
-    width: 26px;
-    height: 26px;
-  }
-  
-  .social-icon {
-    font-size: 10px;
-  }
-}
-
-// ========================================
-// ACCESIBILIDAD AVANZADA
-// ========================================
-
-// Movimiento reducido
 @media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  
   .status-icon {
     animation: none !important;
   }
-  
-  .toggle-icon {
+
+  .toggle-icon,
+  .nav-link,
+  .quick-link,
+  .social-link,
+  .theme-toggle-footer {
     transition: none !important;
-  }
-  
-  .nav-link:hover,
-  .quick-link:hover,
-  .social-link:hover,
-  .theme-toggle-footer:hover {
-    transform: none !important;
   }
 }
 
-// Alto contraste
 @media (prefers-contrast: high) {
   .footer {
     border-top: 4px solid var(--ion-color-primary) !important;
   }
-  
-  .brand-logo {
-    border: 2px solid var(--ion-color-primary) !important;
-  }
-  
-  .social-link {
-    border: 2px solid var(--ion-border-color) !important;
-  }
-  
-  .theme-toggle-footer {
-    border: 2px solid var(--ion-border-color) !important;
-  }
-  
+
+  .brand-logo,
+  .social-link,
+  .theme-toggle-footer,
   .development-toggle {
-    border: 1px solid var(--ion-border-color) !important;
+    border: 2px solid var(--ion-border-color) !important;
   }
-  
+
   .status-message {
     border-left: 4px solid var(--ion-color-accent) !important;
   }
 }
 
 // ========================================
-// ESTILOS DE IMPRESIÓN
+// IMPRESIÓN
 // ========================================
 @media print {
   .footer {
     background: white !important;
     border-top: 2px solid #000 !important;
     box-shadow: none !important;
-    page-break-inside: avoid;
   }
-  
+
   .social-links,
   .theme-toggle-footer {
     display: none !important;
   }
-  
+
   .footer-main {
     grid-template-columns: 1fr 1fr !important;
-    gap: 1rem !important;
   }
-  
-  .development-content {
-    max-height: none !important;
-    
-    &.expanded {
-      display: block !important;
-    }
-  }
-  
+
   .accordion-content {
     max-height: none !important;
     overflow: visible !important;
   }
-  
+
   * {
     color: #000 !important;
     background: transparent !important;
   }
-  
+
   .brand-logo {
     background: #000 !important;
   }
-  
+
   .brand-icon {
     color: white !important;
   }
