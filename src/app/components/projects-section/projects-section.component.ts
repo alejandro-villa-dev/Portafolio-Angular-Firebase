@@ -27,6 +27,7 @@ import {
 
 @Component({
   selector: 'app-projects-section',
+  standalone: false,
   templateUrl: './projects-section.component.html',
   styleUrls: ['./projects-section.component.scss'],
 })
@@ -123,8 +124,12 @@ ngOnInit(): void {
   this.updateFilteredProjects();
 
   // Activar animaciones después de un delay
+  // NOTA: se fuerza detectChanges() porque los componentes de rutas con
+  // lazy loading no reciben el tick automático de Angular tras este
+  // setTimeout (deja el binding [class.loaded] sin refrescar).
   setTimeout(() => {
     this.animationsLoaded = true;
+    this.cdr.detectChanges();
     this.initAnimations();
   }, 300);
 
@@ -146,8 +151,8 @@ ngOnDestroy(): void {
   /**
    * Listener para tecla ESC para cerrar modales
    */
-  @HostListener('document:keydown.escape', ['$event'])
-  onEscapeKey(event: KeyboardEvent): void {
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
     this.closeAllModals();
   }
 
@@ -297,6 +302,9 @@ ngOnDestroy(): void {
       this.openWADDetail(project);
     } else {
       this.selectedProject = project;
+      // Fuerza detección de cambios: los componentes de rutas con lazy
+      // loading no refrescan solos el binding [isOpen] del ion-modal.
+      this.cdr.detectChanges();
     }
   }
 
@@ -308,7 +316,8 @@ ngOnDestroy(): void {
     console.log('Abriendo modal de WAD:', wad.title);
     this.selectedWAD = wad;
     this.showWADModal = true;
-    
+    this.cdr.detectChanges();
+
     // Agregar clase al body para prevenir scroll
     document.body.classList.add('modal-open');
   }
@@ -318,6 +327,7 @@ ngOnDestroy(): void {
    */
   closeProjectDetail(): void {
     this.selectedProject = null;
+    this.cdr.detectChanges();
   }
 
   /**
@@ -326,7 +336,8 @@ ngOnDestroy(): void {
   closeWADDetail(): void {
     this.selectedWAD = null;
     this.showWADModal = false;
-    
+    this.cdr.detectChanges();
+
     // Remover clase del body
     document.body.classList.remove('modal-open');
   }

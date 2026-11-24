@@ -8,7 +8,7 @@
  * buscando oportunidades 100% remotas en cualquiera de esas áreas.
  */
 
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ContactService } from '../../services/contact.service';
 import { DownloadService } from '../../services/download.service';
@@ -23,6 +23,7 @@ import {
 
 @Component({
   selector: 'app-contact-section',
+  standalone: false,
   templateUrl: './contact-section.component.html',
   styleUrls: ['./contact-section.component.scss']
 })
@@ -104,7 +105,8 @@ export class ContactSectionComponent implements OnInit {
     private fb: FormBuilder,
     private contactService: ContactService,
     private downloadService: DownloadService,
-    private animationService: AnimationService
+    private animationService: AnimationService,
+    private cdr: ChangeDetectorRef
   ) {
     // Inicializamos el formulario reactivo en el constructor
     this.initializeForm();
@@ -113,8 +115,12 @@ export class ContactSectionComponent implements OnInit {
 
   ngOnInit(): void {
     // Activar animaciones después de un pequeño delay para efecto de entrada
+    // NOTA: se fuerza detectChanges() porque los componentes de rutas con
+    // lazy loading no reciben el tick automático de Angular tras este
+    // setTimeout (deja el binding [class.loaded] sin refrescar).
     setTimeout(() => {
       this.animationsLoaded = true;
+      this.cdr.detectChanges();
       this.initAnimations();
     }, 300);
   }
@@ -162,6 +168,7 @@ export class ContactSectionComponent implements OnInit {
   async onSubmit(): Promise<void> {
     if (this.contactForm.invalid) {
       this.markFormGroupTouched();
+      this.cdr.detectChanges();
       return;
     }
 
@@ -171,6 +178,7 @@ export class ContactSectionComponent implements OnInit {
       const secondsLeft = Math.ceil((this.SUBMIT_COOLDOWN_MS - msSinceLastSubmit) / 1000);
       this.errorMessage = `Ya enviaste un mensaje. Por favor espera ${secondsLeft}s antes de enviar otro.`;
       this.submitError = true;
+      this.cdr.detectChanges();
       return;
     }
 
@@ -193,6 +201,9 @@ export class ContactSectionComponent implements OnInit {
     this.isSubmitting = true;
     this.submitError = false;
     this.submitSuccess = false;
+    // Fuerza detección de cambios: este componente (ruta con lazy loading)
+    // no recibe el tick automático de Angular tras mutaciones async.
+    this.cdr.detectChanges();
 
     try {
       // Crear objeto ContactMessage desde el formulario
@@ -227,6 +238,7 @@ export class ContactSectionComponent implements OnInit {
       // Ocultar mensaje de éxito después de 5 segundos
       setTimeout(() => {
         this.submitSuccess = false;
+        this.cdr.detectChanges();
       }, 5000);
 
     } catch (error) {
@@ -235,6 +247,7 @@ export class ContactSectionComponent implements OnInit {
       this.submitError = true;
     } finally {
       this.isSubmitting = false;
+      this.cdr.detectChanges();
     }
   }
 
@@ -248,9 +261,11 @@ export class ContactSectionComponent implements OnInit {
     this.lastSubmitAt = Date.now();
     this.contactForm.reset();
     this.initializeForm();
+    this.cdr.detectChanges();
 
     setTimeout(() => {
       this.submitSuccess = false;
+      this.cdr.detectChanges();
     }, 5000);
   }
 

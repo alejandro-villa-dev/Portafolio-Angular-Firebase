@@ -16,6 +16,7 @@ import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-header',
+  standalone: false,
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss']
 })
@@ -52,12 +53,18 @@ export class HeaderComponent implements OnInit {
     this.detectActiveRoute();
     
     // Escuchar cambios de ruta para actualizar estado activo
+    // NOTA: se difiere con setTimeout a una nueva tarea para evitar que la
+    // mutación colisione con el ciclo de detección de cambios ya en curso
+    // (causaba ExpressionChangedAfterItHasBeenCheckedError y dejaba sin
+    // refrescar los bindings de otros componentes en el mismo tick).
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event) => {
       const navEvent = event as NavigationEnd;
-      this.activeRoute = navEvent.urlAfterRedirects;
-      this.closeMobileMenu(); // Cerrar menú móvil al navegar
+      setTimeout(() => {
+        this.activeRoute = navEvent.urlAfterRedirects;
+        this.closeMobileMenu(); // Cerrar menú móvil al navegar
+      });
     });
     
     // Listener para cerrar menú con tecla Escape
@@ -71,7 +78,7 @@ export class HeaderComponent implements OnInit {
   /**
    * Listener para detectar el scroll y aplicar efectos visuales al header
    */
-  @HostListener('window:scroll', ['$event'])
+  @HostListener('window:scroll')
   onWindowScroll(): void {
     const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
     this.isScrolled = scrollTop > 50;
@@ -80,7 +87,7 @@ export class HeaderComponent implements OnInit {
   /**
    * Listener para cerrar menú móvil en resize de pantalla
    */
-  @HostListener('window:resize', ['$event'])
+  @HostListener('window:resize')
   onWindowResize(): void {
     // Cerrar menú móvil si la pantalla se agranda
     if (window.innerWidth > 768 && this.mobileMenuOpen) {

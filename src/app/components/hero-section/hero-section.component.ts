@@ -11,6 +11,7 @@ import { CERTIFICATIONS } from '../../models/certification.model';
  */
 @Component({
   selector: 'app-hero-section',
+  standalone: false,
   templateUrl: './hero-section.component.html',
   styleUrls: ['./hero-section.component.scss'],
 })

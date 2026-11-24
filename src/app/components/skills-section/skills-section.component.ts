@@ -25,6 +25,7 @@ import {
 
 @Component({
   selector: 'app-skills-section',
+  standalone: false,
   templateUrl: './skills-section.component.html',
   styleUrls: ['./skills-section.component.scss']
 })

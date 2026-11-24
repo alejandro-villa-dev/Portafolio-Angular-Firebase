@@ -1,5 +1,5 @@
 // src/app/components/experience-section/experience-section.component.ts
-import { Component, OnInit, CUSTOM_ELEMENTS_SCHEMA, OnDestroy } from '@angular/core';
+import { Component, OnInit, CUSTOM_ELEMENTS_SCHEMA, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { AnimationService } from '@services/animation.service';
 import { FORMAL_EXPERIENCE, INDEPENDENT_EXPERIENCE, WorkExperience } from '@models/experience.model';
 
@@ -10,6 +10,7 @@ import { FORMAL_EXPERIENCE, INDEPENDENT_EXPERIENCE, WorkExperience } from '@mode
  */
 @Component({
   selector: 'app-experience-section',
+  standalone: false,
   templateUrl: './experience-section.component.html',
   styleUrls: ['./experience-section.component.scss'],
 })
@@ -51,7 +52,7 @@ export class ExperienceSectionComponent implements OnInit, OnDestroy {
     }
   ];
 
-  constructor(private animationService: AnimationService) { }
+  constructor(private animationService: AnimationService, private cdr: ChangeDetectorRef) { }
 
   ngOnInit(): void {
     // CORREGIDO: Activar animaciones después de un delay controlado
@@ -240,8 +241,12 @@ export class ExperienceSectionComponent implements OnInit, OnDestroy {
    */
   private initializeAnimations(): void {
     // Activar el estado loaded primero
+    // NOTA: se fuerza detectChanges() porque los componentes de rutas con
+    // lazy loading no reciben el tick automático de Angular tras este
+    // setTimeout (deja el binding [class.loaded] sin refrescar).
     const timeout1 = setTimeout(() => {
       this.animationsLoaded = true;
+      this.cdr.detectChanges();
     }, 300);
 
     // Animar elementos principales después

@@ -80,13 +80,107 @@ confirmados **privados** (404 en la API pública de GitHub) — no enlazar "Ver 
 - **Despliegue a Firebase: ya resuelto (2026-11-24).** El usuario inició sesión en la Firebase CLI con
   la cuenta correcta (`alejandro.villa91@gmail.com`, con acceso a `portafolio-alejandro-villa`). Se
   hicieron 2 deploys exitosos ese mismo día: tras el commit `dd04def`, y luego tras el commit `161ae16`
-  (íconos de tecnologías + enlace de DemLauncher). El sitio en vivo está al día con esos dos commits —
-  verificar con `git log`/`git status` si hay cambios más nuevos sin desplegar antes de asumir que el
-  sitio en vivo ya los tiene.
+  (íconos de tecnologías + enlace de DemLauncher). **La actualización de versiones (Angular 18→21,
+  Ionic 8→9, fix de change detection) quedó en el working tree sin commit ni deploy** al cerrar esa
+  ronda — verificar con `git log`/`git status` si hay cambios más nuevos sin desplegar antes de asumir
+  que el sitio en vivo ya los tiene.
 - `src/environments/environment*.ts` están destrackeados de git (siguen en disco) pero el `apiKey`
   de Firebase nunca se rotó — pendiente de precaución, no bloqueante.
-- `ng lint` tiene ~34 errores preexistentes (`@angular-eslint/prefer-inject`) por el desfase entre
-  Angular 18 (core) y Angular CLI 20 — no corregir sin que el usuario pida esa migración.
+- `ng lint` tiene ~162 hallazgos (no errores de build) de puro estilo/convención, NO bugs:
+  `@angular-eslint/prefer-inject` (inyección por constructor en vez de `inject()`) y
+  `@angular-eslint/template/prefer-control-flow` (plantillas con `*ngIf`/`*ngFor` en vez de la
+  sintaxis `@if`/`@for` de Angular 17+, que ahora angular-eslint recomienda por defecto desde que las
+  versiones de Angular/CLI/eslint quedaron alineadas — antes el desfase de versiones ocultaba parte de
+  estos hallazgos). Es deuda de estilo pura; no corregir sin que el usuario pida esa migración (sería
+  un cambio de patrón en TODO el código, no algo puntual).
+- **El formulario de contacto está deshabilitado desde el primer commit del repo**
+  (`contact-section.component.html`, `<div class="contact-form ..." *ngIf="false">`) — NO es un bug
+  introducido en ninguna sesión posterior, verificado con `git log -S` hasta el commit inicial
+  (`3d04d4d`, jul-2025). La sección de Contacto que SÍ se ve y funciona es la tarjeta de "Contacto
+  Directo" (email/teléfono/WhatsApp/LinkedIn). Si el usuario pide reactivar el formulario, solo hay
+  que quitar ese `*ngIf="false"` — la lógica de `onSubmit()` (validación, honeypot, cooldown, envío a
+  Firestore) está completa y fue reforzada con `detectChanges()` en la sesión de actualización de
+  versiones (ver más abajo), pero nunca se probó en vivo porque hoy es inalcanzable para un usuario
+  real.
+
+## Versiones de dependencias (actualizado 2026-11-24): Angular 18→21, Ionic 8→9
+
+Se hizo una actualización completa a pedido explícito del usuario ("ver vulnerabilidades de las
+versiones... y actualizarlo, solucionar vulnerabilidades"). Versiones actuales:
+
+| Paquete | Antes | Ahora | Por qué no más arriba |
+|---|---|---|---|
+| `@angular/core` y resto de `@angular/*` | 18.0.0 | **21.2.26** | `@angular/fire` (ver abajo) no tiene versión estable para Angular 22 todavía (solo canary/rc) |
+| `@angular/cli` / `@angular-devkit/build-angular` | 20.0.x | **21.2.31** | mismo motivo |
+| `@angular/fire` | 18.0.0 | **21.0.0** | es el límite real: fija el techo de todo lo demás |
+| `firebase` (SDK cliente) | 11.0.0 | **12.19.0** | `@angular/fire@21` exige `firebase: ^12.18.0` exacto, no 13.x |
+| `@ionic/angular` | 8.6.3 | **9.0.13** | — |
+| `typescript` | 5.4.0 | **5.9.3** | Angular 21 acepta hasta <6.1, pero `@angular-devkit/build-angular@21.2.31` fija `<6.0` — NO subir a 6.x mientras ese paquete no lo permita |
+| `zone.js` | 0.14.0 | **0.16.3** | — |
+| `@angular-eslint/*` | 20.x (desalineado) | **21.4.0** | fijado a la línea compatible con Angular 21, NO a la 22.x más nueva (angular-eslint 22 es para Angular 22) |
+| `eslint` | 9.16.0 | **9.39.5** (NO 10.x) | ESLint 10 eliminó el soporte del `.eslintrc.json` legado que usa este proyecto (requiere flat config `eslint.config.js`) — migrar sería un cambio de infraestructura aparte, no pedido |
+| `@capacitor/*` | 7.x | **8.x** (core 8.6.2) | Capacitor está en `package.json`/`capacitor.config.ts` pero **no se usa en ningún `.ts` de `src/app`** (ni carpetas `android`/`ios`) — es resabio del template de Ionic, bajo riesgo real |
+| `ionicons` | 7.0.0 | **8.1.1** | — |
+
+**`npm audit`: de 96 vulnerabilidades (6 críticas, 44 altas) a 29 (0 críticas, 5 altas, 24
+moderadas).** Las 29 restantes son deuda aceptada, no arreglable sin riesgo mayor:
+- Todas son de **herramientas de build/dev** (`@angular/cli`, `webpack-dev-server`, `sockjs`, `uuid`,
+  `sigstore`, `pacote`, etc.) — nunca se empaquetan en `www/` (verificado con `grep` sobre el bundle
+  final), solo corren en la máquina de quien compila/despliega.
+- Las de `@grpc/grpc-js`/`@firebase/firestore` (altas) son del transporte gRPC de Firestore para
+  **Node.js/servidor** — el navegador usa WebChannel, no gRPC. Verificado con `grep "grpc"` sobre
+  `www/*.js`: la única coincidencia es el nombre de una opción de configuración
+  (`grpcFlowControlWindow`), no el paquete real.
+- La única forma de llegar a 0 sería saltar a Angular 22 + un `@angular/fire` en canary/rc — peor
+  relación riesgo/beneficio que aceptar esta deuda (un paquete pre-release en producción).
+
+**Bug crítico encontrado y corregido durante la actualización — leer antes de tocar cualquier
+`ngOnInit`/callback async en un componente de ruta (`about`, `experience`, `projects`, `skills`,
+`contact`, `404`):**
+
+Con el nuevo builder de Angular 21 (esbuild/vite, incluso bajo el nombre de builder "browser"
+heredado), los componentes que Angular instancia vía **lazy loading de rutas**
+(`loadChildren: () => import(...)`) se crean **fuera de la zona de Angular** (confirmado con
+`NgZone.isInAngularZone()` → `false` dentro de su propio `ngOnInit`). Esto es un límite conocido de
+zone.js con el `import()` nativo de ES modules (el builder anterior, basado en webpack, no lo sufría
+porque usaba su propia promesa interna, que sí quedaba parcheada). Consecuencia práctica: **cualquier
+mutación de estado que ocurra en un `setTimeout`/`interval`/callback async dentro de esos componentes
+nunca dispara un nuevo ciclo de detección de cambios automático** — la propiedad cambia en el objeto
+TypeScript, pero el binding del template se queda congelado hasta que algo externo (un click en OTRO
+componente, por ejemplo) fuerza un tick por otro motivo. Síntoma típico: una sección entera quedaba en
+`opacity:0` para siempre (la animación de entrada con `[class.loaded]="animationsLoaded"` activada por
+`setTimeout(…, 300)` nunca se reflejaba), o un modal (`<ion-modal [isOpen]="!!selectedProject">`)
+nunca se abría pese a que `selectedProject` sí se seteaba correctamente.
+
+`NgZone.run()` alrededor del código **no alcanza** (se probó y no resuelve nada, confirmado con
+pruebas). **La única solución que funciona es llamar explícitamente a
+`ChangeDetectorRef.detectChanges()` justo después de cada mutación de estado** que un binding del
+template necesite reflejar — exactamente el patrón que una sesión anterior ya había aplicado (sin
+saber la causa real) en `setActiveFilter()`/`setActiveArea()` de `projects-section.component.ts` y en
+el `ngOnInit` de `skills-section.component.ts` para otro bug (el de doble-click). Se extendió ese
+mismo patrón a:
+- `about-section`, `experience-section`, `contact-section`, `page-not-found`: al activar
+  `animationsLoaded = true` en el `setTimeout` de `ngOnInit`.
+- `projects-section`: además de lo anterior, en `openProjectDetail()`, `openWADDetail()`,
+  `closeProjectDetail()`, `closeWADDetail()` (el modal de detalles y el de WAD).
+- `page-not-found`: también en el callback `next` del `interval(1000)` del countdown de redirección
+  automática (si no, el número no bajaba visualmente aunque sí redirigía al terminar).
+- `header.component.ts` (no es lazy, pero se vio afectado indirectamente): la suscripción a
+  `router.events` mutaba `activeRoute` de forma síncrona y a veces colisionaba con un ciclo de
+  detección de cambios ya en curso (`NG0100 ExpressionChangedAfterItHasBeenCheckedError`, solo visible
+  en modo desarrollo); se corrigió difiriendo esa mutación con un `setTimeout()` sin delay.
+
+**Regla para el futuro:** cualquier componente NUEVO de ruta (`loadChildren`) que mute una propiedad
+ligada al template desde un `setTimeout`, `setInterval`, `Promise`/`async-await`, o una suscripción
+RxJS, debe inyectar `ChangeDetectorRef` y llamar `this.cdr.detectChanges()` justo después de la
+mutación. Los cambios de estado disparados por un `(click)` normal del propio template SÍ se reflejan
+solos (confirmado con el modal de proyectos) — el problema es específicamente el código que se
+ejecuta fuera del ciclo de eventos de Angular.
+
+Verificado exhaustivamente con Playwright tras cada fix: entrada de las 6 secciones sin clicks extra,
+modal de detalles de proyecto y modal de WAD (abrir con click real + cerrar con Escape), cambio de
+vista en Skills, tema oscuro, vista móvil (375px) y la página 404 — todo visible y funcional. Dos
+screenshots quedaron en el scratchpad de esa sesión, no en el repo.
 
 ## Seguridad (ya resuelto, no reabrir sin razón)
 

@@ -62,7 +62,7 @@ const routes: Routes = [
 
 @NgModule({
   imports: [
-    RouterModule.forRoot(routes, { 
+    RouterModule.forRoot(routes, {
       preloadingStrategy: PreloadAllModules,
       // Opciones para mejor SEO y navegación
       enableTracing: false, // Solo para debug en desarrollo

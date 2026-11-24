@@ -8,7 +8,7 @@
  * Integrado con el sistema de rutas y servicios del portafolio.
  */
 
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 import { interval, Subscription } from 'rxjs';
@@ -16,6 +16,7 @@ import { take } from 'rxjs/operators';
 
 @Component({
   selector: 'app-page-not-found',
+  standalone: false,
   templateUrl: './page-not-found.component.html',
   styleUrls: ['./page-not-found.component.scss']
 })
@@ -34,18 +35,23 @@ export class PageNotFoundComponent implements OnInit, OnDestroy {
   constructor(
     private router: Router,
     private route: ActivatedRoute,
-    private location: Location
+    private location: Location,
+    private cdr: ChangeDetectorRef
   ) { }
 
   ngOnInit(): void {
     console.log('Página 404 cargada');
-    
+
     // Capturar la URL que causó el error
     this.attemptedUrl = this.router.url;
-    
+
     // Activar animaciones después de un delay
+    // NOTA: se fuerza detectChanges() porque los componentes de rutas con
+    // lazy loading no reciben el tick automático de Angular tras este
+    // setTimeout (deja el binding [class.loaded] sin refrescar).
     setTimeout(() => {
       this.animationsLoaded = true;
+      this.cdr.detectChanges();
     }, 300);
 
     // Iniciar countdown de redirección automática
@@ -173,6 +179,7 @@ Saludos.
       .subscribe({
         next: (value) => {
           this.countdown = this.countdown - 1;
+          this.cdr.detectChanges();
         },
         complete: () => {
           // Cuando termina el countdown, redirigir al inicio

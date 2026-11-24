@@ -1,5 +1,5 @@
 // src/app/components/about-section/about-section.component.ts
-import { Component, OnInit, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { Component, OnInit, CUSTOM_ELEMENTS_SCHEMA, ChangeDetectorRef } from '@angular/core';
 import { AnimationService } from '@services/animation.service';
 import { CERTIFICATIONS } from '@models/certification.model';
 
@@ -10,6 +10,7 @@ import { CERTIFICATIONS } from '@models/certification.model';
  */
 @Component({
   selector: 'app-about-section',
+  standalone: false,
   templateUrl: './about-section.component.html',
   styleUrls: ['./about-section.component.scss'],
 })
@@ -154,12 +155,16 @@ export class AboutSectionComponent implements OnInit {
   // Estado de animaciones
   public animationsLoaded = false;
 
-  constructor(private animationService: AnimationService) { }
+  constructor(private animationService: AnimationService, private cdr: ChangeDetectorRef) { }
 
   ngOnInit(): void {
-    // Activar animaciones después de un breve delay
+    // Activar animaciones después de un breve delay.
+    // NOTA: se fuerza detectChanges() porque los componentes de rutas con
+    // lazy loading no reciben el tick automático de Angular tras este
+    // setTimeout (deja el binding [class.loaded] sin refrescar).
     setTimeout(() => {
       this.animationsLoaded = true;
+      this.cdr.detectChanges();
       this.initAnimations();
     }, 300);
   }
