@@ -1,9 +1,15 @@
 rules_version = '2';
+
+// Firebase Storage no se usa en ningún lugar del código de este sitio (sin
+// getStorage()/AngularFireStorage en src/app, bucket confirmado vacío) y los
+// archivos públicos reales (CVs, imágenes, WAD) se sirven como assets estáticos
+// de Firebase Hosting, no desde Storage. Sin lectura ni escritura pública: si en
+// el futuro se necesita Storage para algo real, esta regla debe reemplazarse por
+// una específica para esa colección/ruta, nunca reabrir "allow read: if true" de forma genérica.
 service firebase.storage {
   match /b/{bucket}/o {
     match /{allPaths=**} {
-      allow read: if true;
-      allow write: if false;
+      allow read, write: if false;
     }
   }
 }
