@@ -79,11 +79,10 @@ confirmados **privados** (404 en la API pública de GitHub) — no enlazar "Ver 
   versión vieja todavía en línea.
 - **Despliegue a Firebase: ya resuelto (2026-11-24).** El usuario inició sesión en la Firebase CLI con
   la cuenta correcta (`alejandro.villa91@gmail.com`, con acceso a `portafolio-alejandro-villa`). Se
-  hicieron 2 deploys exitosos ese mismo día: tras el commit `dd04def`, y luego tras el commit `161ae16`
-  (íconos de tecnologías + enlace de DemLauncher). **La actualización de versiones (Angular 18→21,
-  Ionic 8→9, fix de change detection) quedó en el working tree sin commit ni deploy** al cerrar esa
-  ronda — verificar con `git log`/`git status` si hay cambios más nuevos sin desplegar antes de asumir
-  que el sitio en vivo ya los tiene.
+  hicieron 3 deploys exitosos ese día: tras `dd04def`, tras `161ae16` (íconos + enlace DemLauncher), y
+  tras `bc3837f` (actualización completa Angular 18→21/Ionic 8→9 + fix de change detection). El sitio
+  en vivo está al día con ese último commit — verificar con `git log`/`git status` si hay cambios más
+  nuevos sin desplegar antes de asumir que el sitio en vivo ya los tiene.
 - `src/environments/environment*.ts` están destrackeados de git (siguen en disco) pero el `apiKey`
   de Firebase nunca se rotó — pendiente de precaución, no bloqueante.
 - `ng lint` tiene ~162 hallazgos (no errores de build) de puro estilo/convención, NO bugs:
