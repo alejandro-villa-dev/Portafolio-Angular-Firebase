@@ -78,10 +78,11 @@ confirmados **privados** (404 en la API pública de GitHub) — no enlazar "Ver 
   nuevo, verifica con `grep` si existe realmente en el código, y recuerda que puede estar viendo la
   versión vieja todavía en línea.
 - **Despliegue a Firebase: ya resuelto (2026-11-24).** El usuario inició sesión en la Firebase CLI con
-  la cuenta correcta (`alejandro.villa91@gmail.com`, con acceso a `portafolio-alejandro-villa`) y se
-  hizo un deploy exitoso tras el commit `dd04def`. Los cambios posteriores a ese commit (incluyendo los
-  íconos de tecnologías y el enlace de DemLauncher) siguen sin desplegar hasta que el usuario pida
-  explícitamente commit + deploy otra vez — no asumir que el sitio en vivo ya los tiene.
+  la cuenta correcta (`alejandro.villa91@gmail.com`, con acceso a `portafolio-alejandro-villa`). Se
+  hicieron 2 deploys exitosos ese mismo día: tras el commit `dd04def`, y luego tras el commit `161ae16`
+  (íconos de tecnologías + enlace de DemLauncher). El sitio en vivo está al día con esos dos commits —
+  verificar con `git log`/`git status` si hay cambios más nuevos sin desplegar antes de asumir que el
+  sitio en vivo ya los tiene.
 - `src/environments/environment*.ts` están destrackeados de git (siguen en disco) pero el `apiKey`
   de Firebase nunca se rotó — pendiente de precaución, no bloqueante.
 - `ng lint` tiene ~34 errores preexistentes (`@angular-eslint/prefer-inject`) por el desfase entre
