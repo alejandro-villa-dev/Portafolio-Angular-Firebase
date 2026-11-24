@@ -151,11 +151,12 @@
             <!-- Tecnologías -->
             <div class="project-technologies" *ngIf="project.technologies.length > 0">
               <div class="tech-tags">
-                <span 
-                  *ngFor="let tech of project.technologies.slice(0, 3)" 
+                <span
+                  *ngFor="let tech of project.technologies.slice(0, 3)"
                   class="tech-tag"
                   [style.color]="tech.color"
                 >
+                  <ion-icon *ngIf="tech.icon" [name]="tech.icon" class="tech-tag-icon"></ion-icon>
                   {{ tech.name }}{{ tech.version ? ' ' + tech.version : '' }}
                 </span>
                 <span 
@@ -427,14 +428,22 @@
           <div class="modal-section" *ngIf="selectedProject.technologies.length > 0">
             <h5 class="modal-section-title">Stack Tecnológico</h5>
             <div class="modal-tech-grid">
-              <div 
-                *ngFor="let tech of selectedProject.technologies" 
+              <div
+                *ngFor="let tech of selectedProject.technologies"
                 class="modal-tech-item"
                 [style.border-color]="tech.color"
               >
-                <span class="tech-name">{{ tech.name }}</span>
-                <span class="tech-version" *ngIf="tech.version">{{ tech.version }}</span>
-                <span class="tech-category">{{ tech.category }}</span>
+                <ion-icon
+                  *ngIf="tech.icon"
+                  [name]="tech.icon"
+                  class="modal-tech-icon"
+                  [style.color]="tech.color"
+                ></ion-icon>
+                <div class="modal-tech-info">
+                  <span class="tech-name">{{ tech.name }}</span>
+                  <span class="tech-version" *ngIf="tech.version">{{ tech.version }}</span>
+                  <span class="tech-category">{{ tech.category }}</span>
+                </div>
               </div>
             </div>
           </div>

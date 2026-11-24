@@ -44,6 +44,14 @@ Está **recién empezando** formación de Anthropic sobre Claude (no lleva meses
 ver `education.model.ts` (`id: 'claude-ai-anthropic'`). Mantener ese tono de "recién iniciado" en
 cualquier texto que lo mencione.
 
+**Íconos de tecnologías (2026-11-24):** todas las `Technology` en `project.model.ts` (card-level
+`.tech-tag` y el modal "Stack Tecnológico" `.modal-tech-item`) tienen ahora un campo `icon` (nombre de
+Ionicon), renderizado en `projects-section.component.html`/`.scss`. Sigue la misma convención que
+`BADGE_ICONS` en `hero-section.component.ts` y los `icon:` de `skill.model.ts` (`logo-angular`,
+`flame-outline` para Firebase, `phone-portrait-outline` para Ionic, `code-slash-outline` para
+TypeScript, etc.). Si se agrega una tecnología nueva a cualquier proyecto, hay que asignarle su
+`icon` siguiendo esa misma convención — no dejarla sin ícono.
+
 ## Los 3 proyectos nuevos: dónde está la fuente real
 
 Si necesitas más detalle, descripción o verificar algo de estos proyectos, **el código fuente real
@@ -52,7 +60,7 @@ vive fuera de este repo** (no lo copies tal cual al portafolio, pero sí consúl
 | Proyecto | Repo real | Notas |
 |---|---|---|
 | MediTiempo | `C:\proyectos persoales\MediTiempo` | Repo privado en GitHub. Capturas reales en `marca/capturas-play/telefono/`. Sitio público: https://meditiempo-abc78.web.app |
-| DemLauncher | `C:\proyectos persoales\DemLauncher` | Repo privado. Sin publicar (ni Play Store ni web). Capturas usadas = diseño de referencia oficial `docs/DemLauncher-diseno.html` (no es la app corriendo de verdad; no hay emulador Android en este entorno) |
+| DemLauncher | `C:\proyectos persoales\DemLauncher` | Repo privado. Sin publicar en Play Store, pero tiene demo web real en https://demlauncher.web.app/ (ya enlazada en `links.live` del proyecto). Capturas usadas = diseño de referencia oficial `docs/DemLauncher-diseno.html` (no es la app corriendo de verdad; no hay emulador Android en este entorno) |
 | La Boutique de la Tichier | `C:\proyectos persoales\la boutique de la tichier` | Repo privado. Sitio público real: https://laboutiquedelatichier.web.app (cliente real, papelería en Guadalupe/Zacatecas, México) |
 
 Los 3 repos (`alejandro-villa-dev/MediTiempo`, `DemLauncher`, `La-boutique-de-la-tichier`) están
@@ -69,11 +77,11 @@ confirmados **privados** (404 en la API pública de GitHub) — no enlazar "Ver 
   corregido en el código (ej: cifras que parecen auto-actualizarse), antes de asumir que hay un bug
   nuevo, verifica con `grep` si existe realmente en el código, y recuerda que puede estar viendo la
   versión vieja todavía en línea.
-- **Despliegue a Firebase bloqueado (pendiente del usuario):** la cuenta autenticada en la Firebase
-  CLI de este equipo (`alejandro.villa.dev@gmail.com`) solo tiene acceso al proyecto `meditiempo-abc78`,
-  no a `portafolio-alejandro-villa` (el que pide `.firebaserc`). El usuario debe hacer
-  `firebase logout` + `firebase login` con la cuenta correcta (probablemente `alejandro.villa91@gmail.com`)
-  antes de poder desplegar. No asumir que ya se resolvió sin confirmarlo.
+- **Despliegue a Firebase: ya resuelto (2026-11-24).** El usuario inició sesión en la Firebase CLI con
+  la cuenta correcta (`alejandro.villa91@gmail.com`, con acceso a `portafolio-alejandro-villa`) y se
+  hizo un deploy exitoso tras el commit `dd04def`. Los cambios posteriores a ese commit (incluyendo los
+  íconos de tecnologías y el enlace de DemLauncher) siguen sin desplegar hasta que el usuario pida
+  explícitamente commit + deploy otra vez — no asumir que el sitio en vivo ya los tiene.
 - `src/environments/environment*.ts` están destrackeados de git (siguen en disco) pero el `apiKey`
   de Firebase nunca se rotó — pendiente de precaución, no bloqueante.
 - `ng lint` tiene ~34 errores preexistentes (`@angular-eslint/prefer-inject`) por el desfase entre

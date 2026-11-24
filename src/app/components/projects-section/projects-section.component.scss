@@ -529,12 +529,20 @@
 }
 
 .tech-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
   padding: var(--spacing-xs) var(--spacing-sm);
   background: var(--ion-background-color-secondary);
   border-radius: var(--border-radius-sm);
   font-size: var(--font-size-xs);
   font-weight: 600;
   border: 1px solid var(--ion-border-color);
+}
+
+.tech-tag-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
 }
 
 .more-tech {
@@ -1074,11 +1082,25 @@
 }
 
 .modal-tech-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
   padding: var(--spacing-md);
   background: var(--ion-background-color-secondary);
   border: 2px solid var(--ion-border-color);
   border-radius: var(--border-radius-md);
-  text-align: center;
+  text-align: left;
+}
+
+.modal-tech-icon {
+  font-size: 1.75rem;
+  flex-shrink: 0;
+}
+
+.modal-tech-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .tech-name {

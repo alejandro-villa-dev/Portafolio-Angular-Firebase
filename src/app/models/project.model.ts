@@ -242,10 +242,10 @@ export const ALEJANDRO_PROJECTS: Project[] = [
     areas: ['development'],
     type: 'system-modernization',
     technologies: [
-      { name: 'Angular', version: '18', category: 'frontend', color: '#dd0031' },
-      { name: 'Ionic', version: '8', category: 'mobile', color: '#3880ff' },
-      { name: 'Firebase', version: '11', category: 'cloud', color: '#ffca28' },
-      { name: 'TypeScript', version: '5.4', category: 'frontend', color: '#3178c6' }
+      { name: 'Angular', version: '18', category: 'frontend', icon: 'logo-angular', color: '#dd0031' },
+      { name: 'Ionic', version: '8', category: 'mobile', icon: 'phone-portrait-outline', color: '#3880ff' },
+      { name: 'Firebase', version: '11', category: 'cloud', icon: 'flame-outline', color: '#ffca28' },
+      { name: 'TypeScript', version: '5.4', category: 'frontend', icon: 'code-slash-outline', color: '#3178c6' }
     ],
     links: {
       live: 'https://portal-superacionpobreza.web.app/tesis-pais'
@@ -288,10 +288,10 @@ export const ALEJANDRO_PROJECTS: Project[] = [
     areas: ['development'],
     type: 'web-application',
     technologies: [
-      { name: 'Angular', category: 'frontend', color: '#dd0031' },
-      { name: 'Ionic', category: 'mobile', color: '#3880ff' },
-      { name: 'Firebase', category: 'cloud', color: '#ffca28' },
-      { name: 'Node.js', category: 'backend', color: '#68a063' }
+      { name: 'Angular', category: 'frontend', icon: 'logo-angular', color: '#dd0031' },
+      { name: 'Ionic', category: 'mobile', icon: 'phone-portrait-outline', color: '#3880ff' },
+      { name: 'Firebase', category: 'cloud', icon: 'flame-outline', color: '#ffca28' },
+      { name: 'Node.js', category: 'backend', icon: 'logo-nodejs', color: '#68a063' }
     ],
     links: {
       live: 'https://sistema-unidad-terrritorial.web.app/#/login'
@@ -332,9 +332,9 @@ export const ALEJANDRO_PROJECTS: Project[] = [
     areas: ['data'],
     type: 'process-analysis',
     technologies: [
-      { name: 'SQL', category: 'database', color: '#336791' },
-      { name: 'Python', category: 'backend', color: '#3776ab' },
-      { name: 'Excel', category: 'tools', color: '#217346' }
+      { name: 'SQL', category: 'database', icon: 'server-outline', color: '#336791' },
+      { name: 'Python', category: 'backend', icon: 'logo-python', color: '#3776ab' },
+      { name: 'Excel', category: 'tools', icon: 'grid-outline', color: '#217346' }
     ],
     links: {},
     images: {
@@ -378,14 +378,14 @@ export const PERSONAL_PROJECTS: Project[] = [
     areas: ['development', 'support'],
     type: 'web-application',
     technologies: [
-      { name: 'HTML5', category: 'frontend', color: '#e34f26' },
-      { name: 'CSS3', category: 'frontend', color: '#264de4' },
-      { name: 'JavaScript', category: 'frontend', color: '#f7df1e' },
-      { name: 'Node.js', category: 'backend', color: '#68a063' },
-      { name: 'Firebase', category: 'cloud', color: '#ffca28' },
-      { name: 'Angular', category: 'frontend', color: '#dd0031' },
-      { name: 'Ionic', category: 'mobile', color: '#3880ff' },
-      { name: 'Capacitor', category: 'mobile', color: '#119eff' }
+      { name: 'HTML5', category: 'frontend', icon: 'logo-html5', color: '#e34f26' },
+      { name: 'CSS3', category: 'frontend', icon: 'logo-css3', color: '#264de4' },
+      { name: 'JavaScript', category: 'frontend', icon: 'logo-javascript', color: '#f7df1e' },
+      { name: 'Node.js', category: 'backend', icon: 'logo-nodejs', color: '#68a063' },
+      { name: 'Firebase', category: 'cloud', icon: 'flame-outline', color: '#ffca28' },
+      { name: 'Angular', category: 'frontend', icon: 'logo-angular', color: '#dd0031' },
+      { name: 'Ionic', category: 'mobile', icon: 'phone-portrait-outline', color: '#3880ff' },
+      { name: 'Capacitor', category: 'mobile', icon: 'hardware-chip-outline', color: '#119eff' }
     ],
     links: {
       live: 'https://laboutiquedelatichier.web.app'
@@ -435,12 +435,12 @@ export const PERSONAL_PROJECTS: Project[] = [
     areas: ['development'],
     type: 'mobile-app',
     technologies: [
-      { name: 'Angular', version: '22', category: 'frontend', color: '#dd0031' },
-      { name: 'Ionic', version: '9', category: 'mobile', color: '#3880ff' },
-      { name: 'Capacitor', category: 'mobile', color: '#119eff' },
-      { name: 'TypeScript', category: 'frontend', color: '#3178c6' },
-      { name: 'SQLite', category: 'database', color: '#003b57' },
-      { name: 'Firebase', category: 'cloud', color: '#ffca28' }
+      { name: 'Angular', version: '22', category: 'frontend', icon: 'logo-angular', color: '#dd0031' },
+      { name: 'Ionic', version: '9', category: 'mobile', icon: 'phone-portrait-outline', color: '#3880ff' },
+      { name: 'Capacitor', category: 'mobile', icon: 'hardware-chip-outline', color: '#119eff' },
+      { name: 'TypeScript', category: 'frontend', icon: 'code-slash-outline', color: '#3178c6' },
+      { name: 'SQLite', category: 'database', icon: 'server-outline', color: '#003b57' },
+      { name: 'Firebase', category: 'cloud', icon: 'flame-outline', color: '#ffca28' }
     ],
     links: {
       live: 'https://meditiempo-abc78.web.app'
@@ -493,14 +493,16 @@ export const PERSONAL_PROJECTS: Project[] = [
     areas: ['development'],
     type: 'mobile-app',
     technologies: [
-      { name: 'Angular', version: '22', category: 'frontend', color: '#dd0031' },
-      { name: 'Ionic', version: '9', category: 'mobile', color: '#3880ff' },
-      { name: 'Capacitor', version: '8', category: 'mobile', color: '#119eff' },
-      { name: 'Kotlin', category: 'mobile', color: '#7f52ff' },
-      { name: 'TypeScript', category: 'frontend', color: '#3178c6' },
-      { name: 'SQLite', category: 'database', color: '#003b57' }
+      { name: 'Angular', version: '22', category: 'frontend', icon: 'logo-angular', color: '#dd0031' },
+      { name: 'Ionic', version: '9', category: 'mobile', icon: 'phone-portrait-outline', color: '#3880ff' },
+      { name: 'Capacitor', version: '8', category: 'mobile', icon: 'hardware-chip-outline', color: '#119eff' },
+      { name: 'Kotlin', category: 'mobile', icon: 'logo-android', color: '#7f52ff' },
+      { name: 'TypeScript', category: 'frontend', icon: 'code-slash-outline', color: '#3178c6' },
+      { name: 'SQLite', category: 'database', icon: 'server-outline', color: '#003b57' }
     ],
-    links: {},
+    links: {
+      live: 'https://demlauncher.web.app/'
+    },
     images: {
       thumbnail: 'assets/images/demlauncher-home-dark.png',
       screenshots: [
@@ -548,11 +550,11 @@ export const PERSONAL_PROJECTS: Project[] = [
     areas: ['development'],
     type: 'mobile-app',
     technologies: [
-      { name: 'Angular', version: '18', category: 'frontend', color: '#dd0031' },
-      { name: 'Ionic', version: '8', category: 'mobile', color: '#3880ff' },
-      { name: 'Capacitor', version: '7.4', category: 'mobile', color: '#119eff' },
-      { name: 'TypeScript', version: '5.4', category: 'frontend', color: '#3178c6' },
-      { name: 'Android (Java)', category: 'mobile', color: '#3ddc84' }
+      { name: 'Angular', version: '18', category: 'frontend', icon: 'logo-angular', color: '#dd0031' },
+      { name: 'Ionic', version: '8', category: 'mobile', icon: 'phone-portrait-outline', color: '#3880ff' },
+      { name: 'Capacitor', version: '7.4', category: 'mobile', icon: 'hardware-chip-outline', color: '#119eff' },
+      { name: 'TypeScript', version: '5.4', category: 'frontend', icon: 'code-slash-outline', color: '#3178c6' },
+      { name: 'Android (Java)', category: 'mobile', icon: 'logo-android', color: '#3ddc84' }
     ],
     links: {
       repository: 'https://github.com/alejandro-villa-dev/carrito'
@@ -588,8 +590,8 @@ export const PERSONAL_PROJECTS: Project[] = [
     areas: ['development'],
     type: 'web-application',
     technologies: [
-      { name: 'Angular', category: 'frontend', color: '#dd0031' },
-      { name: 'Ionic', category: 'mobile', color: '#3880ff' }
+      { name: 'Angular', category: 'frontend', icon: 'logo-angular', color: '#dd0031' },
+      { name: 'Ionic', category: 'mobile', icon: 'phone-portrait-outline', color: '#3880ff' }
     ],
     links: {
       live: 'https://ast-digital.web.app/'
@@ -625,12 +627,12 @@ export const PERSONAL_PROJECTS: Project[] = [
     areas: ['development'],
     type: 'web-application',
     technologies: [
-      { name: 'Angular', version: '18', category: 'frontend', color: '#dd0031' },
-      { name: 'Ionic', version: '8', category: 'mobile', color: '#3880ff' },
-      { name: 'TypeScript', version: '5.4', category: 'frontend', color: '#3178c6' },
-      { name: 'Firebase', version: '11', category: 'cloud', color: '#ffca28' },
-      { name: 'Firestore', category: 'database', color: '#ffa000' },
-      { name: 'SCSS', category: 'frontend', color: '#cc6699' }
+      { name: 'Angular', version: '18', category: 'frontend', icon: 'logo-angular', color: '#dd0031' },
+      { name: 'Ionic', version: '8', category: 'mobile', icon: 'phone-portrait-outline', color: '#3880ff' },
+      { name: 'TypeScript', version: '5.4', category: 'frontend', icon: 'code-slash-outline', color: '#3178c6' },
+      { name: 'Firebase', version: '11', category: 'cloud', icon: 'flame-outline', color: '#ffca28' },
+      { name: 'Firestore', category: 'database', icon: 'flame-outline', color: '#ffa000' },
+      { name: 'SCSS', category: 'frontend', icon: 'logo-sass', color: '#cc6699' }
     ],
     links: {
       live: 'https://portafolio-alejandro-villa.web.app',
@@ -675,9 +677,9 @@ export const CREATIVE_PROJECTS: Project[] = [
     areas: [],
     type: 'game-mod',
     technologies: [
-      { name: 'Doom Builder', category: 'tools', color: '#8b0000' },
-      { name: 'SLADE', category: 'tools', color: '#4169e1' },
-      { name: 'Level Design', category: 'game-engine', color: '#ff6347' }
+      { name: 'Doom Builder', category: 'tools', icon: 'map-outline', color: '#8b0000' },
+      { name: 'SLADE', category: 'tools', icon: 'layers-outline', color: '#4169e1' },
+      { name: 'Level Design', category: 'game-engine', icon: 'cube-outline', color: '#ff6347' }
     ],
     links: {
       download: 'assets/wads/Wad_para_DOOMII.wad',
@@ -738,9 +740,9 @@ export const CREATIVE_PROJECTS: Project[] = [
     areas: [],
     type: 'game-mod',
     technologies: [
-      { name: 'Doom Builder', category: 'tools', color: '#8b0000' },
-      { name: 'SLADE', category: 'tools', color: '#4169e1' },
-      { name: 'Advanced Lighting', category: 'game-engine', color: '#ff6347' }
+      { name: 'Doom Builder', category: 'tools', icon: 'map-outline', color: '#8b0000' },
+      { name: 'SLADE', category: 'tools', icon: 'layers-outline', color: '#4169e1' },
+      { name: 'Advanced Lighting', category: 'game-engine', icon: 'bulb-outline', color: '#ff6347' }
     ],
     links: {
       video: 'https://youtu.be/5-E392uGTj8'
@@ -793,10 +795,10 @@ export const CREATIVE_PROJECTS: Project[] = [
     areas: ['development'],
     type: 'web-application',
     technologies: [
-      { name: 'HTML5', category: 'frontend', color: '#e34f26' },
-      { name: 'CSS3', category: 'frontend', color: '#264de4' },
-      { name: 'JavaScript', category: 'frontend', color: '#f7df1e' },
-      { name: 'Bootstrap', version: '5.3', category: 'frontend', color: '#7952b3' }
+      { name: 'HTML5', category: 'frontend', icon: 'logo-html5', color: '#e34f26' },
+      { name: 'CSS3', category: 'frontend', icon: 'logo-css3', color: '#264de4' },
+      { name: 'JavaScript', category: 'frontend', icon: 'logo-javascript', color: '#f7df1e' },
+      { name: 'Bootstrap', version: '5.3', category: 'frontend', icon: 'apps-outline', color: '#7952b3' }
     ],
     links: {
       live: 'https://alejandro-villa-dev.github.io/DemWolfIAMusic/',
