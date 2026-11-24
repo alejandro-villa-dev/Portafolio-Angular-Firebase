@@ -189,6 +189,85 @@ screenshots quedaron en el scratchpad de esa sesión, no en el repo.
 - Formulario de contacto tiene honeypot + trampa de tiempo mínimo (3s) + cooldown (30s) anti-spam.
 - Firestore Security Rules no pueden hacer rate-limiting real — si aparece spam de verdad, la
   respuesta es Firebase App Check (consola de Firebase), no abrir las reglas.
+- `storage.rules`: cerrado por completo (`allow read, write: if false`) desde el 2026-11-24 — Storage
+  no se usa en ningún lugar del código (sin `getStorage()`/`AngularFireStorage`, bucket vacío
+  verificado). Si en el futuro se necesita Storage para algo real, escribir una regla específica para
+  esa ruta, nunca reabrir lectura pública genérica.
+
+## Auditoría de seguridad "pentest" del sitio en vivo (2026-11-24)
+
+A pedido explícito del usuario ("ve cómo se podría hackear o vulnerar el sitio... y solucionalo"), se
+hizo una revisión de caja negra contra el sitio y el proyecto de Firebase REALES (no solo lectura de
+código), probando los endpoints públicos con `curl` sin autenticación. Resultado completo:
+
+**Confirmado seguro (no tocar sin razón):**
+- Las reglas de Firestore SÍ están desplegadas y funcionan en producción: un `GET` directo a
+  `contact-messages` devuelve `403 PERMISSION_DENIED` (lectura bloqueada, como debe ser), y un `POST`
+  con forma inválida también se rechaza. Verificado contra el proyecto real, no solo el archivo.
+- El `apiKey` del cliente (público por diseño en cualquier app web de Firebase, no es un secreto) está
+  **restringido por API a nivel de Google Cloud**: funciona contra Firestore pero devuelve
+  `API_KEY_INVALID` contra Identity Toolkit (Auth), Firebase Installations y Maps Geocoding —
+  alguien ya lo acotó bien, o es el comportamiento por defecto de proyectos Firebase recientes. Esto
+  limita el daño si alguien copia la key del bundle público: no puede usarla para otras APIs de Google
+  Cloud de este proyecto.
+- No hay credenciales de servicio (`service-account`/`firebase-adminsdk`/`.pem`) en ningún lugar del
+  repo, tracked o no. El repo de GitHub es público (`alejandro-villa-dev/Portafolio-Angular-Firebase`,
+  confirmado vía API), y su historial completo también — se revisó con `git log --all --diff-filter=A`
+  que el único PDF con RUT/datos legales completos (`titulo.pdf`) NUNCA se commiteó (se movió fuera del
+  proyecto antes de llegar a git); los PDFs que sí están en el historial son los CVs, que son
+  documentos pensados para ser públicos (ese es su propósito).
+- No hay source maps en el build de producción (`sourceMap` solo está en la config `development` de
+  `angular.json`, confirmado que `www/*.map` no existe).
+- No hay usos riesgosos de `innerHTML`; el único `bypassSecurityTrustResourceUrl` (embeds de YouTube en
+  `projects-section.component.ts`, método `getYouTubeEmbedUrl`) extrae solo el ID del video por regex y
+  lo inserta en una URL fija de `youtube.com/embed/`, sin inyección posible aunque la entrada fuera
+  hostil (y en la práctica viene de `project.model.ts`, no de un usuario).
+- Cabeceras de seguridad confirmadas EN VIVO con `curl -I` contra el sitio real (no solo en
+  `firebase.json`): `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`,
+  `Permissions-Policy`, más `Strict-Transport-Security` (HSTS, lo agrega Firebase Hosting
+  automáticamente). HTTPS forzado.
+- Solo Firestore está inicializado en `app.module.ts` (`provideFirebaseApp` + `provideFirestore`) — sin
+  Auth, sin Storage, sin Functions, sin Analytics. Superficie de ataque mínima a propósito.
+
+**Hallazgo real sin resolver — el único gap concreto encontrado:**
+- **El honeypot + trampa de tiempo + cooldown del formulario de contacto son 100% del lado cliente.**
+  Cualquiera que copie el `apiKey` público del bundle (trivial, siempre visible) puede llamar
+  directamente al API REST de Firestore (`POST .../contact-messages` o `.../downloads` con un payload
+  con la forma exacta que exigen las reglas) y saltarse las 3 protecciones anti-bot sin que el
+  navegador ni el JS del sitio intervengan en ningún momento — las reglas de Firestore solo validan
+  la FORMA de los datos, nunca el comportamiento. Esto ya estaba documentado como limitación conocida
+  antes de esta sesión, pero esta auditoría lo confirmó **explotable de verdad** (se probó con `curl`
+  contra el proyecto real, sin llegar a escribir un documento real para no ensuciar los datos del
+  usuario). **La única solución real es Firebase App Check** (reCAPTCHA v3), que exige 2 pasos que
+  solo el usuario puede hacer porque requieren acceso a la consola de Firebase/Google Cloud de su
+  cuenta:
+  1. En Firebase Console → App Check → registrar la app web con reCAPTCHA v3 (esto genera un "site
+     key" nuevo).
+  2. Activar "Enforce" para Cloud Firestore en esa misma sección (si no se activa el enforcement, el
+     App Check no bloquea nada, solo lo reporta).
+  Una vez el usuario tenga ese site key, agregar `provideAppCheck(() => initializeAppCheck(app, {
+  provider: new ReCaptchaV3Provider('SITE_KEY'), isTokenAutoRefreshEnabled: true }))` en
+  `app.module.ts` (mismo patrón que `provideFirestore`) es inmediato — no agregar ese código ANTES de
+  tener un site key real: con una key inválida, el SDK intenta cargar el script de reCAPTCHA y falla
+  en cada carga de página sin aportar ninguna protección real (el enforcement sigue apagado).
+- **CSP (Content-Security-Policy): evaluado de nuevo esta sesión, sigue sin agregarse a propósito.**
+  Angular CLI inyecta automáticamente en `www/index.html` un `<style>` inline grande (CSS crítico,
+  optimización de rendimiento vía "Beasties") y un `<link ... onload="this.media='all'">` con un
+  manejador de evento inline — ambos exigirían `'unsafe-inline'` en `style-src`/`script-src-attr` para
+  no romper el sitio, lo cual anula buena parte del valor real de una CSP contra XSS. Para una CSP
+  estricta de verdad habría que desactivar la opción `optimization.styles.inlineCritical` del build
+  (`angular.json`), a costa de un primer pintado más lento — es un trade-off rendimiento/seguridad que
+  el usuario debe decidir explícitamente, no algo para cambiar sin avisar.
+- **Restricción por HTTP referrer del `apiKey`**: no se pudo verificar/configurar esta sesión porque la
+  cuenta de `gcloud` autenticada en este equipo (`alejandro.villa.dev@gmail.com`) no tiene acceso IAM a
+  este proyecto (mismo problema de cuentas que bloqueó el deploy de Firebase antes de que el usuario
+  cambiara de cuenta) — confirmado con `gcloud services api-keys list` → `PERMISSION_DENIED`. Si el
+  usuario quiere esto, debe o (a) autenticar `gcloud` con `alejandro.villa91@gmail.com` para que una
+  sesión futura lo haga por CLI, o (b) entrar a Google Cloud Console → APIs & Services → Credentials →
+  esa key → restringirla por referrer HTTP a `https://portafolio-alejandro-villa.web.app/*` y
+  `https://portafolio-alejandro-villa.firebaseapp.com/*`. Nota: esto NO reemplaza App Check (un
+  atacante puede falsificar el header `Referer` en una llamada directa a la API), pero sí sube el
+  costo de reutilizar la key copiada del bundle en OTRO sitio.
 
 ## Memoria externa
 
