@@ -405,6 +405,10 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  // CORREGIDO: capturas de apps móviles (muy altas, formato retrato) perdían
+  // la parte más informativa (título/encabezado) al recortarse centradas en
+  // una caja de 200px de alto. "top" conserva esa parte visible.
+  object-position: top;
   transition: transform var(--transition-slow);
 }
 
@@ -569,6 +573,10 @@
 
 .meta-text {
   font-weight: 500;
+}
+
+.ai-meta-item .meta-icon.ai-icon {
+  color: #6C5CE7;
 }
 
 // ========================================
@@ -992,12 +1000,38 @@
 }
 
 .modal-section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
   font-size: var(--font-size-lg);
   font-weight: 700;
   color: var(--ion-text-color);
   margin: 0 0 var(--spacing-md) 0;
   border-bottom: 2px solid var(--ion-color-primary);
   padding-bottom: var(--spacing-sm);
+}
+
+// Sección "Cómo usé IA en este proyecto": acento morado propio para distinguirla
+// visualmente del resto (coherente con el color de estado "En Desarrollo"),
+// sin ser un efecto llamativo — solo un borde y fondo sutil.
+.ai-collaboration-section {
+  padding: var(--spacing-lg);
+  background: rgba(108, 92, 231, 0.06);
+  border: 1px solid rgba(108, 92, 231, 0.25);
+  border-radius: var(--border-radius-lg);
+
+  .modal-section-title {
+    border-bottom-color: #6C5CE7;
+  }
+
+  .section-icon {
+    color: #6C5CE7;
+    font-size: 1.1em;
+  }
+}
+
+.ai-collaboration-list .ai-icon {
+  color: #6C5CE7;
 }
 
 .modal-description {

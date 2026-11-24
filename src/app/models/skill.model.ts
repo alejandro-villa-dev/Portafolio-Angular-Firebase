@@ -533,13 +533,13 @@ export const ALEJANDRO_SKILLS: Skill[] = [
   },
   {
     id: 'ai-tools',
-    name: 'Herramientas de IA',
+    name: 'Desarrollo Asistido por IA (Claude y agentes de IA)',
     category: 'tools',
     level: 'intermediate',
     yearsOfExperience: 2,
-    description: 'Uso de herramientas como ChatGPT, Copilot y similares para apoyar análisis, documentación y desarrollo.',
-    projectsUsed: [],
-    icon: 'bulb-outline',
+    description: 'Uso de Claude y agentes de IA como apoyo técnico para construir productos funcionales, dirigiendo el proceso con criterio propio: defino el problema, el contexto y los límites técnicos, uso la IA para investigar/implementar/acelerar, y reviso cada resultado antes de darlo por bueno. Recién inicié formación de Anthropic para profundizar este criterio. Aplicado en MediTiempo, DemLauncher y La Boutique de la Tichier.',
+    projectsUsed: ['meditiempo', 'demlauncher', 'la-boutique-de-la-tichier'],
+    icon: 'sparkles-outline',
     color: '#A29BFE',
     featured: true,
     displayOrder: 7

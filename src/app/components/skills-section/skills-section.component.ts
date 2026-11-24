@@ -8,6 +8,7 @@
  */
 
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import { Router } from '@angular/router';
 import { AnimationService } from '../../services/animation.service';
 
 // Importación corregida de datos reales desde el modelo
@@ -48,7 +49,8 @@ export class SkillsSectionComponent implements OnInit, OnDestroy {
 
   constructor(
     private animationService: AnimationService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private router: Router
   ) {
     // CORRECCIÓN: Inicializar datos en el constructor para garantizar disponibilidad
     this.initializeData();
@@ -268,16 +270,18 @@ export class SkillsSectionComponent implements OnInit, OnDestroy {
    * CORRECCIÓN: Navegación a contacto
    */
   scrollToContact(): void {
-    // Para sistema de rutas (no SPA)
-    window.location.href = '/contact';
+    // CORREGIDO: usaba window.location.href, que recarga toda la página en
+    // vez de navegar dentro de la SPA (mismo bug encontrado antes en
+    // projects-section.component.ts).
+    this.router.navigate(['/contact']).catch(err => console.error('Error navegando a contacto:', err));
   }
 
   /**
    * CORRECCIÓN: Navegación a proyectos  
    */
   scrollToProjects(): void {
-    // Para sistema de rutas (no SPA)
-    window.location.href = '/projects';
+    // CORREGIDO: mismo bug de recarga completa que scrollToContact().
+    this.router.navigate(['/projects']).catch(err => console.error('Error navegando a proyectos:', err));
   }
 
   /**

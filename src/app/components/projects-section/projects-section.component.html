@@ -184,6 +184,12 @@
                 <span class="meta-text">{{ formatDate(project.dates.startDate) }}</span>
               </div>
 
+              <!-- Indicador discreto: el detalle completo de CÓMO se usó IA vive en el modal -->
+              <div class="meta-item ai-meta-item" *ngIf="project.aiCollaboration">
+                <ion-icon name="sparkles-outline" class="meta-icon ai-icon"></ion-icon>
+                <span class="meta-text">IA aplicada con criterio propio</span>
+              </div>
+
               <!-- NUEVO: Info especial para WADs -->
               <div class="meta-item" *ngIf="project.type === 'game-mod' && project.engineRequired">
                 <ion-icon name="build" class="meta-icon"></ion-icon>
@@ -395,6 +401,24 @@
               <li *ngFor="let challenge of selectedProject.challenges" class="modal-list-item">
                 <ion-icon name="construct" class="list-icon"></ion-icon>
                 {{ challenge }}
+              </li>
+            </ul>
+          </div>
+
+          <!--
+            Cómo usé IA en este proyecto: solo se muestra si el proyecto declara
+            `aiCollaboration` en project.model.ts. El objetivo es mostrar el proceso
+            real (qué decidí yo, dónde usé IA como apoyo), nunca "la IA lo hizo todo".
+          -->
+          <div class="modal-section ai-collaboration-section" *ngIf="selectedProject.aiCollaboration">
+            <h5 class="modal-section-title">
+              <ion-icon name="sparkles-outline" class="section-icon"></ion-icon>
+              {{ selectedProject.aiCollaboration.title }}
+            </h5>
+            <ul class="modal-list ai-collaboration-list">
+              <li *ngFor="let point of selectedProject.aiCollaboration.points" class="modal-list-item">
+                <ion-icon name="checkmark-done-outline" class="list-icon ai-icon"></ion-icon>
+                {{ point }}
               </li>
             </ul>
           </div>

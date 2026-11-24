@@ -67,7 +67,8 @@ export class AboutSectionComponent implements OnInit {
         'Título de Ingeniero en Informática',
         'Análisis de negocio estructurado',
         'Metodologías de gestión de proyectos',
-        'Formalización de experiencia práctica'
+        'Formalización de experiencia práctica',
+        'Recién iniciado: formación de Anthropic en uso profesional de Claude (ver "Cómo trabajo con IA" más abajo)'
       ]
     }
   };

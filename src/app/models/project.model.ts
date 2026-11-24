@@ -92,6 +92,20 @@ export interface Project {
   
   /** Instrucciones de instalación */
   installInstructions?: string[];
+
+  /**
+   * Cómo se usó IA (Claude) en este proyecto específicamente, más allá de un
+   * genérico "hecho con IA". El objetivo es mostrar el proceso real: qué
+   * problema/necesidad identifiqué yo, qué decisión tomé, y en qué parte
+   * usé IA como apoyo (investigación, implementación, revisión) — nunca
+   * "le pedí a la IA que hiciera todo el proyecto".
+   */
+  aiCollaboration?: {
+    /** Título corto del enfoque (ej: "Cómo optimizamos el consumo de recursos") */
+    title: string;
+    /** Puntos concretos del proceso, en primera persona */
+    points: string[];
+  };
 }
 
 /**
@@ -263,7 +277,7 @@ export const ALEJANDRO_PROJECTS: Project[] = [
       'Análisis de procesos complejos existentes'
     ],
     featured: true,
-    displayOrder: 1
+    displayOrder: 3
   },
   {
     id: 'sistema-unidad-territorial',
@@ -307,7 +321,7 @@ export const ALEJANDRO_PROJECTS: Project[] = [
       'Implementación de autenticación y autorización robusta'
     ],
     featured: true,
-    displayOrder: 2
+    displayOrder: 4
   },
   {
     id: 'deteccion-registros-duplicados',
@@ -345,7 +359,7 @@ export const ALEJANDRO_PROJECTS: Project[] = [
       'Documentar el proceso para que fuera repetible antes del lanzamiento del portal'
     ],
     featured: true,
-    displayOrder: 3
+    displayOrder: 5
   }
 ];
 
@@ -356,10 +370,67 @@ export const ALEJANDRO_PROJECTS: Project[] = [
  */
 export const PERSONAL_PROJECTS: Project[] = [
   {
+    id: 'la-boutique-de-la-tichier',
+    title: 'La Boutique de la Tichier - Tienda en Línea',
+    shortDescription: 'Catálogo web en vivo para una papelería kawaii en México, con panel de administración separado por seguridad',
+    fullDescription: 'Catálogo web de una tienda de papelería y accesorios kawaii (Guadalupe y Zacatecas, México), desarrollado de forma independiente para una conocida. Las clientas arman su pedido y lo envían por WhatsApp; la entrega es en persona. El proyecto tiene tres partes separadas a propósito: la tienda pública (HTML/CSS/JS puro, sin servidor ni base de datos), un panel de administración que solo corre en la computadora de la vendedora (127.0.0.1, nunca accesible desde internet) y una app Android del mismo panel para administrar desde el celular. Cada una funciona de forma independiente pero sincronizada a través de un bucket privado de Google Cloud Storage.',
+    category: 'personal',
+    areas: ['development', 'support'],
+    type: 'web-application',
+    technologies: [
+      { name: 'HTML5', category: 'frontend', color: '#e34f26' },
+      { name: 'CSS3', category: 'frontend', color: '#264de4' },
+      { name: 'JavaScript', category: 'frontend', color: '#f7df1e' },
+      { name: 'Node.js', category: 'backend', color: '#68a063' },
+      { name: 'Firebase', category: 'cloud', color: '#ffca28' },
+      { name: 'Angular', category: 'frontend', color: '#dd0031' },
+      { name: 'Ionic', category: 'mobile', color: '#3880ff' },
+      { name: 'Capacitor', category: 'mobile', color: '#119eff' }
+    ],
+    links: {
+      live: 'https://laboutiquedelatichier.web.app'
+    },
+    images: {
+      thumbnail: 'assets/images/boutique-tichier-desktop.png',
+      screenshots: [
+        'assets/images/boutique-tichier-mobile.png'
+      ]
+    },
+    dates: {
+      startDate: new Date('2026-11-10')
+    },
+    role: 'Desarrollador Full Stack (tienda pública + panel de administración + app móvil + funciones en la nube)',
+    status: 'in-production',
+    achievements: [
+      'Tienda pública sin login, sin base de datos propia y sin servidor: no existe ninguna "puerta" de administración en internet que alguien pueda intentar vulnerar',
+      'Panel de administración que solo escucha en 127.0.0.1 (ni siquiera es visible desde otro equipo en la misma red Wi-Fi), con token de sesión aleatorio y validación de origen contra CSRF y DNS rebinding',
+      'Flujo de borrador: cada cambio del catálogo se revisa como "antes/después" antes de publicarlo, y "Publicar" revisa automáticamente que no se filtre ningún secreto antes de subir el sitio',
+      'Fotos de productos convertidas automáticamente a WebP y limpiadas de metadatos EXIF/GPS en el servidor',
+      'Instalador de Windows cifrado y firmado (ECDSA P-256), con su propio Node.js privado, que nunca modifica lo que el equipo de la vendedora ya tenía instalado',
+      'Tope automático de gasto en la nube (Google Cloud) para que un error de código nunca genere una factura inesperada'
+    ],
+    challenges: [
+      'Diseñar la arquitectura para que una vulnerabilidad en el panel (uso interno) nunca pudiera afectar la tienda pública, ni al revés',
+      'Sincronizar el catálogo entre dos computadoras sin que una publicación pisara a la otra (se resolvió con fusión de tres vías y bloqueo de despliegue manual)',
+      'Mantener el panel simple de usar para la vendedora (sin conocimientos técnicos) sin sacrificar ninguna de las validaciones de seguridad'
+    ],
+    aiCollaboration: {
+      title: 'Cómo usé IA (Claude) en este proyecto',
+      points: [
+        'La decisión de separar la tienda, el panel y la app móvil en tres partes independientes fue mía, pensando primero en seguridad y privacidad: si la tienda pública no tiene login ni base de datos, no hay nada que alguien pueda "hackear" para cambiar precios o robar datos.',
+        'Usé Claude para investigar e implementar las defensas concretas de esa decisión (validación de origen y Host contra CSRF/DNS rebinding, cifrado de credenciales con DPAPI, firma de código con manifiesto ECDSA), explicándole primero el modelo de amenazas que yo había definido.',
+        'El incidente real de dos publicaciones pisándose entre sí (dos PCs subiendo cambios al mismo tiempo) lo diagnostiqué yo mismo revisando los registros; a partir de ahí usé IA para diseñar la fusión de tres vías y el bloqueo de despliegue manual que lo evitan.',
+        'La revisión de seguridad final (anti-spam, cabeceras HTTP, sanitización de fotos) la hice como una auditoría dirigida: yo definí qué probar (igual que en una auditoría de seguridad real) y usé Claude para ejecutar y documentar cada prueba.'
+      ]
+    },
+    featured: true,
+    displayOrder: 0
+  },
+  {
     id: 'meditiempo',
     title: 'MediTiempo - Recordatorio de Medicamentos',
-    shortDescription: 'App Android de alarmas de medicamentos para toda la familia, con foco en accesibilidad. Próximamente en Google Play.',
-    fullDescription: 'Aplicación móvil que calcula automáticamente todas las dosis de un tratamiento y hace sonar una alarma a pantalla completa en cada una, pensada para personas mayores, cuidadores y personas con dificultades para ver u oír. Permite un perfil por cada persona (familiares o pacientes a cargo), calcula intervalos de 1 a 72 horas sin perder ni agregar dosis de más, y resuelve atrasos sin sugerir nunca tomar dos dosis juntas. Los datos se guardan cifrados en el teléfono; la versión Pro suma sincronización opcional entre 2 teléfonos a la vez mediante Firebase. Desarrollo en curso como proyecto personal, sin publicidad.',
+    shortDescription: 'App Android de alarmas de medicamentos para toda la familia, pensada para no saltarse ni duplicar dosis. Próximamente en Google Play.',
+    fullDescription: 'Aplicación móvil que calcula automáticamente todas las dosis de un tratamiento y hace sonar una alarma a pantalla completa en cada una, pensada para personas mayores, cuidadores y personas con dificultades para ver u oír. El problema central que resuelve no es solo "recordar": es evitar los dos errores reales de un tratamiento (saltarse una dosis o tomarla duplicada) incluso cuando la vida real se cruza — un atraso, un cambio de horario del celular o un viaje. Permite un perfil por cada persona (familiares o pacientes a cargo), calcula intervalos de 1 a 72 horas sin perder ni agregar dosis de más, y deja que la propia persona le diga a la app que se atrasó para que recalcule el resto del tratamiento, en vez de arriesgarse a una doble dosis. Los datos se guardan cifrados en el teléfono; la versión Pro suma informes en PDF para el médico, avisos de retiro de medicamentos en farmacia/consultorio y sincronización opcional entre 2 teléfonos vía Firebase. Desarrollo en curso como proyecto personal, sin publicidad.',
     category: 'personal',
     areas: ['development'],
     type: 'mobile-app',
@@ -375,8 +446,10 @@ export const PERSONAL_PROJECTS: Project[] = [
       live: 'https://meditiempo-abc78.web.app'
     },
     images: {
-      thumbnail: 'assets/images/meditiempo-logo.png',
-      screenshots: []
+      thumbnail: 'assets/images/meditiempo-alarma.png',
+      screenshots: [
+        'assets/images/meditiempo-inicio.png'
+      ]
     },
     dates: {
       startDate: new Date('2026-09-24')
@@ -385,18 +458,86 @@ export const PERSONAL_PROJECTS: Project[] = [
     status: 'in-development',
     achievements: [
       'Alarma a pantalla completa que suena incluso con el teléfono bloqueado o reiniciado, y se adapta a fabricantes (Xiaomi, Huawei, Oppo, Vivo, entre otros) con restricciones propias sobre alarmas en segundo plano',
-      'Cálculo exacto de dosis en intervalos de 1 a 72 horas, sin perder ni agregar dosis de más, incluyendo el cambio de horario de verano',
+      'Cálculo exacto de dosis en intervalos de 1 a 72 horas, sin perder ni agregar dosis de más, usando tiempo real (UTC) para que un cambio de horario de verano o de zona horaria nunca adelante ni atrase la siguiente dosis',
+      '"Recalcular por atraso": la persona indica cuánto se atrasó y la app rehace el resto del tratamiento en vez de sugerir dos dosis juntas; para medicamentos sensibles (insulina, anticoagulantes) activa un modo estricto que deriva la decisión al médico',
       'Datos cifrados en el teléfono, sin necesidad de cuenta ni de internet para la versión gratuita',
-      'Accesibilidad real: asistente inicial de configuración, 4 tamaños de letra, temas para daltonismo y alto contraste, y volumen/vibración reforzados',
+      'Accesibilidad real para adultos mayores y personas con baja visión o dificultad auditiva: asistente inicial de configuración, 4 tamaños de letra, temas para daltonismo y alto contraste, volumen y vibración reforzados',
+      'Versión Pro: informe en PDF del tratamiento completo para el médico, y aviso de retiro de medicamentos en farmacia u hospital antes de que se terminen',
       'Sitio informativo propio ya publicado en Firebase Hosting, con los textos legales y de privacidad'
     ],
     challenges: [
       'Garantizar que la alarma suene de forma confiable en Android pese a las restricciones de ahorro de batería de distintos fabricantes',
       'Diseñar el cálculo de dosis para que nunca sugiera tomar dos juntas tras un atraso, con un modo "horario estricto" para medicamentos sensibles',
+      'Que un cambio de horario (verano, zona horaria o reloj del teléfono) nunca desalinee la hora real de la siguiente dosis',
       'Sincronizar cambios entre 2 teléfonos en segundos (versión Pro) sin que dos cuidadores dupliquen una misma dosis'
     ],
+    aiCollaboration: {
+      title: 'Cómo usé IA (Claude) en este proyecto',
+      points: [
+        'El riesgo real que definí yo antes de escribir código: en una app de medicamentos, el peor error no es una alarma que no suena — es una dosis duplicada o un tratamiento que queda mal calculado tras un atraso. Ese fue el criterio que guió cada decisión de diseño.',
+        'Usé Claude como asistente técnico para investigar cómo Android bloquea alarmas en segundo plano según el fabricante (Xiaomi, Huawei, Oppo...) y para redactar el código de cada caso, pero la lista de fabricantes a cubrir y el criterio de "nunca sugerir dos dosis juntas" los definí yo a partir de cómo se usa la app en la vida real.',
+        'Para el cálculo de horarios, pedí explícitamente revisar el manejo de horario de verano y cambios de zona horaria con tiempo UTC en vez de horas locales — un error típico que yo ya conocía y que quería evitar desde el diseño, no descubrir después en producción.',
+        'Las funciones de accesibilidad (tamaños de letra, temas para daltonismo, volumen reforzado) partieron de pensar primero en quién usa realmente la app — adultos mayores, cuidadores, personas con dificultad visual o auditiva — y usé IA para iterar rápido las variantes de cada tema, no para decidir cuáles hacían falta.',
+        'Recién comencé formación de Anthropic sobre el uso profesional de Claude, para seguir afinando este criterio en vez de usar la IA a ciegas.'
+      ]
+    },
     featured: true,
-    displayOrder: 0
+    displayOrder: 1
+  },
+  {
+    id: 'demlauncher',
+    title: 'DemLauncher - Launcher de Escritorio para Android',
+    shortDescription: 'Launcher Android con estética de escritorio Windows, con monitoreo de recursos en vivo y modo de ahorro. En desarrollo activo.',
+    fullDescription: 'Launcher para Android (reemplaza la pantalla de inicio) con un escritorio inspirado en Windows: menú inicio, barra de tareas, ventanas con minimizar/maximizar/cerrar, explorador de archivos propio y temas (incluyendo Windows 98, XP, macOS y Linux). Todo funciona sin root, sin cuentas y sin nube: los únicos datos salen del teléfono para consultar el clima. El desarrollo avanza por fases documentadas (actualmente en la fase 7 de 10), cada una con su propio alcance, límites técnicos y pruebas antes de pasar a la siguiente.',
+    category: 'personal',
+    areas: ['development'],
+    type: 'mobile-app',
+    technologies: [
+      { name: 'Angular', version: '22', category: 'frontend', color: '#dd0031' },
+      { name: 'Ionic', version: '9', category: 'mobile', color: '#3880ff' },
+      { name: 'Capacitor', version: '8', category: 'mobile', color: '#119eff' },
+      { name: 'Kotlin', category: 'mobile', color: '#7f52ff' },
+      { name: 'TypeScript', category: 'frontend', color: '#3178c6' },
+      { name: 'SQLite', category: 'database', color: '#003b57' }
+    ],
+    links: {},
+    images: {
+      thumbnail: 'assets/images/demlauncher-home-dark.png',
+      screenshots: [
+        'assets/images/demlauncher-home-light.png',
+        'assets/images/demlauncher-quick-settings.png'
+      ]
+    },
+    dates: {
+      startDate: new Date('2026-10-20')
+    },
+    role: 'Desarrollador Full Stack (interfaz Angular/Ionic + capa nativa Android en Kotlin)',
+    status: 'in-development',
+    achievements: [
+      'Uso de recursos en vivo (RAM, GPU y CPU del propio launcher) con un botón de "boost" para liberar memoria al instante',
+      'Temas visuales completos (claro, oscuro, Windows 98/XP, macOS, Linux) con efectos de vidrio translúcido y desenfoque, todos desactivables para equipos más limitados',
+      'Ningún permiso se pide al instalar: cada uno se solicita solo cuando la persona activa la función que lo necesita',
+      'Compatibilidad desde Android 7 hasta Android 16, con alternativa automática para equipos más antiguos en cada función moderna',
+      'Datos siempre locales, cifrados con SQLCipher (AES-256) y claves en el Android Keystore: sin cuentas, sin telemetría, sin servidor propio'
+    ],
+    challenges: [
+      'Un launcher reemplaza la pantalla de inicio y puede quedar "siempre corriendo": había que evitar que consumiera batería o RAM de más solo por estar activo',
+      'Medir el consumo real (RAM/CPU/GPU) del propio launcher para poder mostrarlo en vivo y dar opciones reales de reducirlo, no solo una promesa de "launcher liviano"',
+      'Lograr la estética de vidrio/desenfoque sin penalizar el rendimiento en equipos de gama baja, dejando cada efecto visual como opción desactivable',
+      'Dar soporte desde Android 7 hasta las versiones más nuevas sin duplicar código, activando cada función según lo que el sistema realmente permite'
+    ],
+    aiCollaboration: {
+      title: 'Cómo usé IA (Claude) en este proyecto',
+      points: [
+        'El problema de fondo lo identifiqué yo antes de escribir una sola línea: un launcher reemplaza la pantalla de inicio de Android, así que si no se diseña con cuidado, queda corriendo todo el tiempo y puede consumir más batería/RAM de la que un usuario esperaría de un launcher.',
+        'A partir de ahí definí qué medir (RAM, CPU y GPU del propio launcher) y usé Claude para investigar las APIs de Android correctas para medirlo en tiempo real y para implementar el botón de "boost" que libera memoria — la métrica a mostrar la elegí yo, no la IA.',
+        'Para no sacrificar la estética de escritorio (vidrio, desenfoque, temas clásicos), decidí que cada efecto visual debía ser opcional y desactivable por separado en vez de todo-o-nada; usé IA como apoyo para implementar esa capa de configuración de forma ordenada.',
+        'El proyecto avanza en fases documentadas (alcance, límites y pruebas de cada una por escrito antes de programarla) precisamente para dirigir el trabajo con IA con contexto claro en cada fase, en vez de pedir cambios sueltos sin un plan.',
+        'Recién comencé formación de Anthropic sobre el uso profesional de Claude, buscando aplicar ese criterio de forma cada vez más consciente.'
+      ]
+    },
+    featured: true,
+    displayOrder: 2
   },
   {
     id: 'carrito-control',
@@ -436,7 +577,7 @@ export const PERSONAL_PROJECTS: Project[] = [
       'Definición de un modelo freemium simple (límite de listas y productos) sin sistema de cuentas'
     ],
     featured: true,
-    displayOrder: 4
+    displayOrder: 6
   },
   {
     id: 'ast-digital-formulario',
@@ -473,7 +614,7 @@ export const PERSONAL_PROJECTS: Project[] = [
       'Balancear simplicidad de uso con validaciones robustas en poco tiempo'
     ],
     featured: false,
-    displayOrder: 5
+    displayOrder: 7
   },
   {
     id: 'portafolio-personal',
@@ -514,7 +655,7 @@ export const PERSONAL_PROJECTS: Project[] = [
       'Configurar reglas de Firestore seguras para el formulario de contacto sin exponer datos'
     ],
     featured: true,
-    displayOrder: 6
+    displayOrder: 8
   }
 ];
 
@@ -569,7 +710,7 @@ export const CREATIVE_PROJECTS: Project[] = [
       'Coherencia narrativa entre los 11 niveles'
     ],
     featured: true,
-    displayOrder: 7,
+    displayOrder: 9,
     videoUrl: 'https://youtu.be/VzD9NT5F_Z0',
     wadAvailable: true,
     modalBackgroundImage: 'assets/wads/wad_11niveles.png',
@@ -630,7 +771,7 @@ export const CREATIVE_PROJECTS: Project[] = [
       'Mantener jugabilidad fluida'
     ],
     featured: true,
-    displayOrder: 8,
+    displayOrder: 10,
     videoUrl: 'https://youtu.be/5-E392uGTj8',
     wadAvailable: false,
     modalBackgroundImage: 'assets/wads/wad_video.png',
@@ -681,7 +822,7 @@ export const CREATIVE_PROJECTS: Project[] = [
       'Configuración y despliegue del sitio con GitHub Pages'
     ],
     featured: true,
-    displayOrder: 9
+    displayOrder: 11
   }
 ];
 

@@ -141,6 +141,26 @@ export const ALEJANDRO_EDUCATION: Education[] = [
     displayOrder: 2
   },
   {
+    id: 'claude-ai-anthropic',
+    type: 'course',
+    title: 'Formación en Uso Profesional de Claude',
+    institution: 'Anthropic',
+    dates: {
+      startDate: new Date('2026-11-24'),
+      duration: 'Recién iniciado'
+    },
+    status: 'in-progress',
+    description: 'Acabo de comenzar formación de Anthropic sobre el uso profesional de Claude y de agentes de IA para construir productos funcionales: cómo dirigir el proceso con criterio propio (definir el problema y sus límites, dónde usar IA como apoyo y dónde no), en vez de delegar decisiones técnicas o de producto a la IA. El criterio ya lo vengo aplicando en MediTiempo, DemLauncher y La Boutique de la Tichier (ver sección Proyectos); esta formación busca profundizarlo.',
+    skills: [
+      'Desarrollo Asistido por IA con Criterio Propio',
+      'Dirección de Agentes de IA (Claude)',
+      'Definición de Problema y Límites Técnicos',
+      'Revisión y Validación de Resultados de IA'
+    ],
+    featured: true,
+    displayOrder: 3
+  },
+  {
     id: '.net-softserve',
     type: 'course',
     title: 'Formación en .NET',
@@ -158,7 +178,7 @@ export const ALEJANDRO_EDUCATION: Education[] = [
       'Buenas Prácticas en Desarrollo'
     ],
     featured: false,
-    displayOrder: 3
+    displayOrder: 4
   },
   {
     id: 'autoformacion-continua',
@@ -180,7 +200,7 @@ export const ALEJANDRO_EDUCATION: Education[] = [
       'Troubleshooting Avanzado'
     ],
     featured: true,
-    displayOrder: 4
+    displayOrder: 5
   }
 ];
 
