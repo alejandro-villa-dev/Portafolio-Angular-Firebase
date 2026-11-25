@@ -38,7 +38,7 @@ export class SeoService {
   private readonly SITE_CONFIG = {
     siteName: 'Alejandro Villa - Ingeniero Informático',
     baseUrl: 'https://portafolio-alejandro-villa.web.app',
-    defaultImage: 'assets/images/placeholder.svg',
+    defaultImage: 'https://portafolio-alejandro-villa.web.app/assets/images/placeholder.jpg',
     author: 'Alejandro Villa Villavicencio',
     locale: 'es'
   };
