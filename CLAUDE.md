@@ -250,6 +250,21 @@ código), probando los endpoints públicos con `curl` sin autenticación. Result
   `app.module.ts` (mismo patrón que `provideFirestore`) es inmediato — no agregar ese código ANTES de
   tener un site key real: con una key inválida, el SDK intenta cargar el script de reCAPTCHA y falla
   en cada carga de página sin aportar ninguna protección real (el enforcement sigue apagado).
+  **Actualización 2026-11-24: evaluado y descartado a propósito, no pendiente.** Para cuando se
+  intentó configurar, Google ya había retirado reCAPTCHA Classic v3 de App Check (bloqueado de
+  verdad, no solo la advertencia de "obsoleto" que ya existía antes) — la única opción que queda es
+  "Fraud Defense" (antes reCAPTCHA Enterprise), que es un nivel de pago: gratis hasta 10,000
+  verificaciones/mes, pero con un salto a un cargo plano de ~US$8 apenas se cruza ese límite (no es
+  gradual). El usuario estableció una regla dura para este proyecto: **no activar ningún servicio de
+  Firebase/Google Cloud que tenga cualquier posibilidad de generar cobro, salvo que sea
+  estrictamente necesario** — y dado que Firebase documenta App Check como una capa opcional (pensada
+  para datos sensibles o backend caro), no obligatoria cuando ya hay Reglas de Seguridad de Firestore
+  cubriendo datos de bajo valor como este formulario, se decidió NO activarlo. El spam de bajo
+  volumen al formulario de contacto queda como riesgo aceptado (molestia, no pérdida de datos ni
+  costo) mientras no se revierta esa decisión explícitamente. Confirmado además que el proyecto
+  volvió al **plan Spark** (gratis, sin tarjeta asociada) tras haber estado brevemente en Blaze
+  durante esta evaluación — no volver a subir a Blaze sin necesidad real y explícita del usuario. Ver
+  también la regla equivalente en la memoria externa (`feedback_evitar_costos_firebase`).
 - **CSP (Content-Security-Policy): evaluado de nuevo esta sesión, sigue sin agregarse a propósito.**
   Angular CLI inyecta automáticamente en `www/index.html` un `<style>` inline grande (CSS crítico,
   optimización de rendimiento vía "Beasties") y un `<link ... onload="this.media='all'">` con un
