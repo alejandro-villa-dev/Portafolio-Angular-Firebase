@@ -284,6 +284,23 @@ código), probando los endpoints públicos con `curl` sin autenticación. Result
   atacante puede falsificar el header `Referer` en una llamada directa a la API), pero sí sube el
   costo de reutilizar la key copiada del bundle en OTRO sitio.
 
+## Vista previa al compartir el link (Open Graph) — resuelto 2026-11-25
+
+El usuario reportó que al compartir el link del portafolio en redes sociales (Facebook) no aparecía
+su foto de perfil. Causa: `og:image`/`twitter:image` en `index.html` y el `defaultImage` de
+`seo.service.ts` apuntaban a `assets/images/placeholder.svg` (un ícono genérico de 510 bytes, no una
+foto), cuando la foto real del Hero es `assets/images/placeholder.jpg` (nombre confuso pero es la
+foto real de Alejandro). Además, Facebook y la mayoría de crawlers de redes sociales no renderizan
+SVG como miniatura de enlace de todas formas. Corregidas las 3 referencias para usar `placeholder.jpg`
+(commit `07f6710`, desplegado). Verificado con el Facebook Sharing Debugger (`developers.facebook.com/
+tools/debug/` + "Volver a extraer") que la vista previa ya muestra la foto correctamente.
+
+Queda una advertencia cosmética en ese debugger ("Faltan las siguientes propiedades obligatorias:
+fb:app_id") — es intencional no agregarla: solo sirve para vincular los links compartidos a una app
+de Facebook for Developers y ver métricas ahí, no afecta que la vista previa se vea bien (ya
+confirmado que se ve perfecto sin ella), y crear una app de Facebook solo para silenciar esa
+advertencia sería complejidad innecesaria para un portafolio personal.
+
 ## Memoria externa
 
 El asistente que mantiene este archivo también guarda memoria propia (fuera de este repo) con más
