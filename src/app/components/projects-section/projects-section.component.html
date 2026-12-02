@@ -33,10 +33,13 @@
         </div>
       </div>
 
-      <!-- Filtro secundario por área profesional (Desarrollo / Datos / Sistemas-Soporte) -->
-      <div class="area-filters projects-animate" role="group" aria-label="Filtrar proyectos por área profesional">
+      <!-- Filtro secundario por área profesional (Desarrollo / Datos / Sistemas-Soporte).
+           Solo aparece al elegir una categoría específica, y solo con las áreas que
+           de verdad tienen proyectos ahí dentro, para no coexistir con el filtro grande
+           ni poder llevar nunca a una combinación sin resultados. -->
+      <div class="area-filters projects-animate" role="group" aria-label="Filtrar proyectos por área profesional" *ngIf="showAreaFilters()">
         <button
-          *ngFor="let area of areaFilters"
+          *ngFor="let area of getVisibleAreaFilters()"
           type="button"
           class="area-filter-chip"
           [class.active]="activeArea === area.id"

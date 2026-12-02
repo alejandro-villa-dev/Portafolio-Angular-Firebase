@@ -164,9 +164,19 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: var(--spacing-md);
-  
-  @media (max-width: 480px) {
-    grid-template-columns: 1fr;
+
+  // CORRECCIÓN: en mobile las 5 tarjetas apiladas (con descripción e ícono
+  // grande) ocupaban demasiado alto. Se convierten en chips compactos con
+  // scroll horizontal — mismo filtro, mucho menos espacio vertical.
+  @media (max-width: 600px) {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: var(--spacing-sm);
+    margin: 0 calc(var(--spacing-sm) * -1);
+    padding: 0 var(--spacing-sm) var(--spacing-xs);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
   }
 }
 
@@ -261,6 +271,48 @@
   display: block;
   font-size: var(--font-size-sm);
   color: var(--ion-text-color-secondary);
+}
+
+// Versión compacta del filtro grande para mobile (ver .filters-container arriba):
+// mismo botón, sin descripción, ícono más chico y sin estirarse a lo ancho.
+@media (max-width: 600px) {
+  .filter-button {
+    flex: 0 0 auto;
+    padding: var(--spacing-sm) var(--spacing-md);
+    gap: var(--spacing-xs);
+  }
+
+  .filter-icon {
+    width: 32px;
+    height: 32px;
+
+    ion-icon {
+      font-size: 16px;
+    }
+  }
+
+  .filter-count {
+    width: 18px;
+    height: 18px;
+    top: -4px;
+    right: -4px;
+    font-size: 0.65rem;
+  }
+
+  .filter-content {
+    display: flex;
+    align-items: center;
+  }
+
+  .filter-label {
+    margin-bottom: 0;
+    font-size: var(--font-size-sm);
+    white-space: nowrap;
+  }
+
+  .filter-description {
+    display: none;
+  }
 }
 
 // ========================================

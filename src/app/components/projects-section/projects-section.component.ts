@@ -225,6 +225,13 @@ ngOnDestroy(): void {
     // Actualizar filtro activo
     this.activeFilter = filter;
 
+    // CORRECCIÓN: si el área activa no tiene proyectos dentro de la nueva
+    // categoría (ej: "Proyectos Creativos" no tiene área "Datos"), se resetea
+    // a "Todos" para no heredar una combinación que deje el grid vacío.
+    if (!this.getVisibleAreaFilters().some(area => area.id === this.activeArea)) {
+      this.activeArea = 'all';
+    }
+
     // Actualizar proyectos filtrados
     this.updateFilteredProjects();
 
@@ -254,6 +261,31 @@ ngOnDestroy(): void {
     setTimeout(() => {
       this.refreshVisibleProjectCards();
     }, 50);
+  }
+
+  /**
+   * NUEVO: Áreas que tienen al menos un proyecto dentro de la categoría activa.
+   * Se usa para no mostrar nunca un chip de área que deje el grid sin resultados
+   * (ej: "Proyectos Creativos" no tiene área "Datos" porque los WADs no declaran áreas).
+   * "Todos" siempre se incluye mientras la categoría activa tenga algún proyecto.
+   */
+  getVisibleAreaFilters(): { id: ProjectArea | 'all'; label: string; icon: string }[] {
+    const projectsInCategory = this.activeFilter === 'all'
+      ? this.getAllProjects()
+      : this.getAllProjects().filter(project => project.category === this.activeFilter);
+
+    return this.areaFilters.filter(area =>
+      area.id === 'all' || projectsInCategory.some(project => project.areas.includes(area.id as ProjectArea))
+    );
+  }
+
+  /**
+   * NUEVO: El filtro secundario de área solo aparece al elegir una categoría
+   * específica (no en "Todos") y solo si de verdad existe más de un área entre
+   * la que elegir — así nunca convive con el filtro grande ocupando espacio de más.
+   */
+  showAreaFilters(): boolean {
+    return this.activeFilter !== 'all' && this.getVisibleAreaFilters().length > 1;
   }
 
   /**

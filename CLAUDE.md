@@ -240,6 +240,48 @@ desde ~$149 MXN que crece con las ventas, pensada para checkout con pago en lín
 usa). **Si se agrega un proyecto nuevo con este campo, repetir el mismo patrón: preguntar alcance,
 investigar competidores reales antes de comparar, nunca inventar características de terceros.**
 
+## Filtros de la sección Proyectos: rediseño mobile + fix de combinación vacía (2026-12-02)
+
+El usuario reportó con 5 capturas (3 mobile, 2 desktop) que el doble filtro de Proyectos (categoría
+grande: Todos/Profesionales/Académicos/Personales/Creativos, + área pequeña: Todos/Desarrollo/Datos/
+Sistemas-Soporte) usaba demasiado espacio vertical en mobile al mostrarse siempre ambos niveles a la
+vez, y que una combinación inválida (ej. "Proyectos Creativos" + "Datos") podía dejar el grid vacío
+("Todavía no hay proyectos en esta combinación de filtros"). Pidió explícitamente: no tener ambos
+niveles grandes+pequeños visibles a la vez, que el filtro de categoría (Todos/Personales/Académicos/
+Profesionales) se mantenga, que el área aparezca solo "cuando se seleccione uno", y que nunca más
+pueda quedar sin nada que mostrar.
+
+Solución en `projects-section.component.ts`:
+- Nuevo método `getVisibleAreaFilters()`: filtra `areaFilters` dejando solo las áreas que tienen al
+  menos un proyecto **dentro de la categoría activa** (`'all'` siempre se incluye). Así un chip de
+  área nunca lleva a 0 resultados — se descubrió con esto que los 2 WADs de DOOM tienen `areas: []`,
+  pero el tercer proyecto `category: 'creative'` (DemWolf IA Music) sí tiene `areas: ['development']`,
+  por lo que en "Proyectos Creativos" solo se muestra el chip "Desarrollo" (nunca "Datos"/"Soporte").
+- Nuevo método `showAreaFilters()`: el filtro de área solo se renderiza si `activeFilter !== 'all'` Y
+  `getVisibleAreaFilters().length > 1` (si solo quedara "Todos" disponible, no tiene sentido mostrar
+  el filtro).
+- `setActiveFilter()` ahora resetea `activeArea = 'all'` si el área activa deja de estar entre las
+  visibles para la nueva categoría (evita heredar una combinación que quedaría vacía al cambiar de
+  categoría).
+- La lógica de filtrado real (`updateFilteredProjects()`) no cambió — el fix es sobre qué opciones se
+  OFRECEN, no sobre cómo se cruzan.
+
+Solución en `.html`: `.area-filters` ahora lleva `*ngIf="showAreaFilters()"` y su `*ngFor` recorre
+`getVisibleAreaFilters()` en vez del array crudo `areaFilters`. El estado vacío (`.projects-empty-state`)
+se dejó como red de seguridad (ya no debería dispararse nunca en la práctica, pero no se quitó).
+
+Solución en `.scss` (solo mobile, `@media (max-width: 600px)`): `.filters-container` pasa de grid
+apilado en 1 columna a `display:flex` con `overflow-x:auto` (scroll horizontal de chips), y
+`.filter-button` pierde la descripción larga (`display:none` en `.filter-description`), reduce el
+ícono a 32px y deja de estirarse a lo ancho (`flex: 0 0 auto`) — de 5 tarjetas apiladas (~450px de
+alto) pasa a una sola fila compacta (~60px). En desktop NO se tocó el estilo de tarjeta grande (el
+usuario no reportó problema de espacio ahí, solo el bug de combinación vacía).
+
+Verificado con Playwright (`http-server -p 4321 -s` sobre el build de producción) en mobile (375px) y
+desktop (1280px): categoría "Proyectos Creativos" nunca muestra "Datos"/"Soporte" y no da estado
+vacío; "Proyectos Profesionales"/"Personales" sí muestran sus áreas reales (ej. "Profesionales" +
+"Datos" → "Detección y Depuración de Registros Duplicados", con resultados).
+
 ## Gaps conocidos / deuda técnica
 
 - **`education.model.ts` no se renderiza en ningún componente.** Tiene datos reales (título DuocUC,
