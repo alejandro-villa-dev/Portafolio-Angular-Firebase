@@ -569,14 +569,14 @@ export const PERSONAL_PROJECTS: Project[] = [
     links: {},
     availabilityNote: 'El repositorio es privado: este sistema todavía está en desarrollo y no está publicado. El objetivo es terminarlo y ofrecerlo como producto — si tu organización necesita algo así, hablemos.',
     images: {
-      thumbnail: 'assets/images/ledger-ti-logo.png',
-      logo: 'assets/images/ledger-ti-icono.png',
+      thumbnail: 'assets/images/ledger-ti-logo.webp',
+      logo: 'assets/images/ledger-ti-icono.webp',
       screenshots: [
-        'assets/images/ledger-ti-dashboard-general.png',
-        'assets/images/ledger-ti-dashboard-equipos.png',
-        'assets/images/ledger-ti-ficha-trabajador.png',
-        'assets/images/ledger-ti-ficha-equipo.png',
-        'assets/images/ledger-ti-login.png'
+        'assets/images/ledger-ti-dashboard-general.webp',
+        'assets/images/ledger-ti-dashboard-equipos.webp',
+        'assets/images/ledger-ti-ficha-trabajador.webp',
+        'assets/images/ledger-ti-ficha-equipo.webp',
+        'assets/images/ledger-ti-login.webp'
       ]
     },
     dates: {
