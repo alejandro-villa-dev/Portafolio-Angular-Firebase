@@ -174,9 +174,11 @@ nuevo dentro de un `ion-modal`:**
 - **Despliegue a Firebase: ya resuelto (2026-11-24).** El usuario inició sesión en la Firebase CLI con
   la cuenta correcta (`alejandro.villa91@gmail.com`, con acceso a `portafolio-alejandro-villa`). Se
   hicieron 3 deploys exitosos ese día: tras `dd04def`, tras `161ae16` (íconos + enlace DemLauncher), y
-  tras `bc3837f` (actualización completa Angular 18→21/Ionic 8→9 + fix de change detection). El sitio
-  en vivo está al día con ese último commit — verificar con `git log`/`git status` si hay cambios más
-  nuevos sin desplegar antes de asumir que el sitio en vivo ya los tiene.
+  tras `bc3837f` (actualización completa Angular 18→21/Ionic 8→9 + fix de change detection). Deploy
+  adicional el 2026-12-02 tras `4e59608` (proyecto Ledger TI + galería de capturas/lightbox en el
+  modal de detalles). El sitio en vivo está al día con ese último commit — verificar con
+  `git log`/`git status` si hay cambios más nuevos sin desplegar antes de asumir que el sitio en vivo
+  ya los tiene.
 - `src/environments/environment*.ts` están destrackeados de git (siguen en disco) pero el `apiKey`
   de Firebase nunca se rotó — pendiente de precaución, no bloqueante.
 - `ng lint` tiene ~162 hallazgos (no errores de build) de puro estilo/convención, NO bugs:
