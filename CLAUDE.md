@@ -313,10 +313,12 @@ pasaba en el grid de tarjetas grandes de desktop.
   en el modal de detalles), tras `998304f` (navegación anterior/siguiente en el lightbox + corrección
   del enlace de Ledger TI: se quitó "Ver Código Fuente" porque el repo es privado), tras `0e67f46`
   (contraste de tags en dark mode, modal más grande en desktop, imágenes de Ledger TI a WebP, y la
-  sección de arquitectura/diferenciación de mercado en los 4 proyectos nuevos), y tras `2bd7d51`
+  sección de arquitectura/diferenciación de mercado en los 4 proyectos nuevos), tras `2bd7d51`
   (rediseño de los filtros de Proyectos: compactos en mobile, y el filtro de área ya nunca puede
-  producir una combinación sin resultados). El sitio en vivo está al día con ese último commit —
-  verificar con `git log`/`git status` si hay cambios más nuevos sin
+  producir una combinación sin resultados), y tras `20c6c0b` (el filtro de categoría en mobile pasó de
+  scroll horizontal a grilla 2x2, pedido explícito tras ver el sitio ya desplegado en el celular real).
+  El sitio en vivo está al día con ese último commit — verificar con `git log`/`git status` si hay
+  cambios más nuevos sin
   desplegar antes de asumir que el sitio en vivo ya los tiene.
 - `src/environments/environment*.ts` están destrackeados de git (siguen en disco) pero el `apiKey`
   de Firebase nunca se rotó — pendiente de precaución, no bloqueante.
