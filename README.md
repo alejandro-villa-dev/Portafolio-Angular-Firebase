@@ -18,11 +18,11 @@ contacto funcional.
 
 | Capa | Tecnología |
 |---|---|
-| Lenguaje | [TypeScript](https://www.typescriptlang.org/) |
-| Framework | [Angular](https://angular.dev/) 18 |
-| UI / Componentes | [Ionic Framework](https://ionicframework.com/) 8 |
-| Multiplataforma | [Capacitor](https://capacitorjs.com/) |
-| Backend / Datos | [Firebase](https://firebase.google.com/) (Firestore, Hosting) |
+| Lenguaje | [TypeScript](https://www.typescriptlang.org/) 5.9 |
+| Framework | [Angular](https://angular.dev/) 21 |
+| UI / Componentes | [Ionic Framework](https://ionicframework.com/) 9 |
+| Multiplataforma | [Capacitor](https://capacitorjs.com/) (incluido en el proyecto, sin uso activo hoy; el foco es la versión web) |
+| Backend / Datos | [Firebase](https://firebase.google.com/) 12 (Firestore, Hosting) |
 | Estilos | SCSS / Sass |
 
 ## Características
@@ -31,8 +31,16 @@ contacto funcional.
   Proyectos y Contacto, con routing por sección (lazy loading) y modo claro/oscuro (`theme.service.ts`).
 - Identidad profesional única con 3 áreas relacionadas (Soporte de Aplicaciones, Desarrollo, Datos)
   y **3 CV descargables** según el área de interés del reclutador (`download.service.ts`).
-- Proyectos filtrables por categoría de origen y por área profesional (Desarrollo / Datos /
-  Sistemas-Soporte), incluyendo un caso de estudio real de limpieza de datos con SQL y Python.
+- Proyectos reales (sistemas en producción, desarrollos académicos y proyectos personales/creativos),
+  cada uno con stack tecnológico, capturas reales, y cuando aplica: demo en vivo, arquitectura
+  implementada y comparación honesta contra alternativas de mercado ya existentes.
+- Filtro de proyectos en dos niveles: categoría (Todos / Profesionales / Académicos / Personales /
+  Creativos) siempre visible, y un filtro secundario por área profesional (Desarrollo / Datos /
+  Sistemas-Soporte) que solo aparece al elegir una categoría y solo ofrece las áreas que de verdad
+  tienen proyectos ahí dentro — ninguna combinación posible deja la lista sin resultados. En mobile
+  el filtro de categoría se muestra en cuadrícula 2x2 compacta en vez de tarjetas apiladas.
+- Modal de detalles de proyecto con stack tecnológico, galería de capturas con lightbox navegable
+  (anterior/siguiente, soporte de teclado) y tamaño adaptado tanto a mobile como a escritorio.
 - Contacto directo por email, teléfono, WhatsApp y LinkedIn (sin intermediarios), más un formulario
   con validación y sanitización en el cliente que guarda las consultas en Firestore (`contact.service.ts`),
   protegido con reglas de Firestore que solo permiten *crear* documentos validados (ver Seguridad).
@@ -131,8 +139,9 @@ firebase deploy                            # despliega hosting + reglas de Fires
 - `firestore.rules` permite únicamente **crear** documentos en esas dos colecciones, validando la forma
   exacta de los datos (tipos y longitudes), y deniega leer, editar o borrar desde el cliente. Cualquier
   otra colección queda completamente bloqueada por defecto.
-- `storage.rules` permite solo lectura pública de los assets estáticos (imágenes, CV, WAD) y bloquea
-  toda escritura desde el cliente.
+- `storage.rules` está completamente cerrado (`allow read, write: if false`): Firebase Storage no se
+  usa en el código (las imágenes, CVs y WAD se sirven como assets estáticos del propio build, no desde
+  Storage), así que no hay ninguna razón para dejar ese bucket con lectura/escritura pública.
 - El `apiKey` de Firebase que viaja en `environment.ts` es la configuración pública estándar del SDK web
   (no es un secreto por diseño), pero los archivos `environment*.ts` estuvieron versionados en git por
   error y ya se destrackearon (`git rm --cached`). Si vas a reutilizar este repo, verifica que tu propio
