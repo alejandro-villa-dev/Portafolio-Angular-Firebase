@@ -256,10 +256,12 @@ investigar competidores reales antes de comparar, nunca inventar característica
   hicieron 3 deploys exitosos ese día: tras `dd04def`, tras `161ae16` (íconos + enlace DemLauncher), y
   tras `bc3837f` (actualización completa Angular 18→21/Ionic 8→9 + fix de change detection). Dos
   deploys adicionales el 2026-12-02: tras `4e59608` (proyecto Ledger TI + galería de capturas/lightbox
-  en el modal de detalles) y tras `998304f` (navegación anterior/siguiente en el lightbox + corrección
-  del enlace de Ledger TI: se quitó "Ver Código Fuente" porque el repo es privado). El sitio en vivo
-  está al día con ese último commit — verificar con `git log`/`git status` si hay cambios más nuevos
-  sin desplegar antes de asumir que el sitio en vivo ya los tiene.
+  en el modal de detalles), tras `998304f` (navegación anterior/siguiente en el lightbox + corrección
+  del enlace de Ledger TI: se quitó "Ver Código Fuente" porque el repo es privado), y tras `0e67f46`
+  (contraste de tags en dark mode, modal más grande en desktop, imágenes de Ledger TI a WebP, y la
+  sección de arquitectura/diferenciación de mercado en los 4 proyectos nuevos). El sitio en vivo está
+  al día con ese último commit — verificar con `git log`/`git status` si hay cambios más nuevos sin
+  desplegar antes de asumir que el sitio en vivo ya los tiene.
 - `src/environments/environment*.ts` están destrackeados de git (siguen en disco) pero el `apiKey`
   de Firebase nunca se rotó — pendiente de precaución, no bloqueante.
 - `ng lint` tiene ~162 hallazgos (no errores de build) de puro estilo/convención, NO bugs:
