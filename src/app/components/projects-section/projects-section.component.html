@@ -350,7 +350,11 @@
   </div>
 
   <!-- Modal de detalles del proyecto tradicional -->
-  <ion-modal [isOpen]="!!selectedProject" (willDismiss)="closeProjectDetail()">
+  <ion-modal
+    class="project-detail-modal"
+    [isOpen]="!!selectedProject"
+    (willDismiss)="closeProjectDetail()"
+  >
     <ng-template>
       <ion-header>
         <ion-toolbar>

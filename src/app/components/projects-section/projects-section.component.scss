@@ -1748,6 +1748,20 @@ ion-modal ion-header ion-toolbar {
   backdrop-filter: blur(10px);
 }
 
+// Modal de detalles de proyecto: en mobile Ionic ya lo muestra ocupando toda la
+// pantalla (se ve bien). En desktop, sin estas variables, Ionic usa un tamaño de
+// "card" fijo (~600px) que queda muy chico en pantallas grandes, obligando a
+// scrollear dentro de una caja pequeña — se agranda solo a partir de este breakpoint.
+@media (min-width: 768px) {
+  ion-modal.project-detail-modal {
+    --width: 90vw;
+    --max-width: 960px;
+    --height: 88vh;
+    --max-height: 900px;
+    --border-radius: 16px;
+  }
+}
+
 ion-modal.wad-modal ion-title {
   font-weight: 700;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
