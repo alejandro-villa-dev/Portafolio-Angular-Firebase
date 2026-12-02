@@ -166,17 +166,13 @@
   gap: var(--spacing-md);
 
   // CORRECCIÓN: en mobile las 5 tarjetas apiladas (con descripción e ícono
-  // grande) ocupaban demasiado alto. Se convierten en chips compactos con
-  // scroll horizontal — mismo filtro, mucho menos espacio vertical.
+  // grande) ocupaban demasiado alto. Se mantienen como chips compactos (sin
+  // descripción, ver .filter-button más abajo) pero en cuadrícula 2x2 en vez
+  // de 1 columna — el usuario pidió explícitamente la grilla 2x2 en lugar
+  // del carrusel de scroll horizontal usado en un primer intento.
   @media (max-width: 600px) {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--spacing-sm);
-    margin: 0 calc(var(--spacing-sm) * -1);
-    padding: 0 var(--spacing-sm) var(--spacing-xs);
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
   }
 }
 
@@ -277,7 +273,7 @@
 // mismo botón, sin descripción, ícono más chico y sin estirarse a lo ancho.
 @media (max-width: 600px) {
   .filter-button {
-    flex: 0 0 auto;
+    min-width: 0;
     padding: var(--spacing-sm) var(--spacing-md);
     gap: var(--spacing-xs);
   }
@@ -302,12 +298,12 @@
   .filter-content {
     display: flex;
     align-items: center;
+    min-width: 0;
   }
 
   .filter-label {
     margin-bottom: 0;
     font-size: var(--font-size-sm);
-    white-space: nowrap;
   }
 
   .filter-description {

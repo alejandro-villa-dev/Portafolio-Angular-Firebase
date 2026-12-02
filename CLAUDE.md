@@ -282,6 +282,18 @@ desktop (1280px): categoría "Proyectos Creativos" nunca muestra "Datos"/"Soport
 vacío; "Proyectos Profesionales"/"Personales" sí muestran sus áreas reales (ej. "Profesionales" +
 "Datos" → "Detección y Depuración de Registros Duplicados", con resultados).
 
+**Corrección el mismo día, tras ver el sitio ya desplegado (2026-12-02, más tarde):** el primer
+intento en mobile usaba scroll horizontal de una sola fila (`display:flex; overflow-x:auto`). El
+usuario, viendo capturas reales del sitio en su celular, pidió explícitamente que fuera una cuadrícula
+2x2 en vez de ese carrusel — "el tamaño que está actualmente está correcto" (el tamaño compacto de
+cada chip no se tocó). Se cambió `.filters-container` en el media query `max-width: 600px` a
+`display:grid; grid-template-columns: repeat(2, 1fr)` (hereda el `display:grid` base, solo cambia
+`grid-template-columns`), y se quitaron `flex: 0 0 auto`/`white-space: nowrap` de `.filter-button`/
+`.filter-label` (ya no aplican a un grid item de ancho fijo; sin quitarlos el texto de labels largos
+como "Proyectos Profesionales" se habría desbordado de la celda). Con 5 filtros en 2 columnas, el
+último ("Proyectos Creativos") queda solo en su propia fila — comportamiento esperado, igual que ya
+pasaba en el grid de tarjetas grandes de desktop.
+
 ## Gaps conocidos / deuda técnica
 
 - **`education.model.ts` no se renderiza en ningún componente.** Tiene datos reales (título DuocUC,
