@@ -451,6 +451,24 @@
             </div>
           </div>
 
+          <!--
+            Sección "Arquitectura y diferenciación de mercado": arquitectura implementada,
+            por qué estas tecnologías para ESTE proyecto, y comparación honesta con
+            alternativas reales ya existentes, tomada de `architectureNote` en project.model.ts.
+          -->
+          <div class="modal-section architecture-note-section" *ngIf="selectedProject.architectureNote">
+            <h5 class="modal-section-title">
+              <ion-icon name="git-network-outline" class="section-icon"></ion-icon>
+              {{ selectedProject.architectureNote.title }}
+            </h5>
+            <ul class="modal-list architecture-note-list">
+              <li *ngFor="let point of selectedProject.architectureNote.points" class="modal-list-item">
+                <ion-icon name="layers-outline" class="list-icon architecture-icon"></ion-icon>
+                {{ point }}
+              </li>
+            </ul>
+          </div>
+
           <!-- Galería de capturas de pantalla -->
           <div class="modal-section" *ngIf="selectedProject.images.screenshots.length > 0">
             <h5 class="modal-section-title">Capturas de Pantalla</h5>

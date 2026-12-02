@@ -115,6 +115,20 @@ export interface Project {
    * nunca para rellenar un hueco con texto genérico.
    */
   availabilityNote?: string;
+
+  /**
+   * Arquitectura implementada, por qué se eligió cada tecnología para ESTE
+   * proyecto en particular, y en qué se diferencia de alternativas reales ya
+   * existentes en el mercado (no "somos mejores" genérico: comparación honesta
+   * basada en características verificables de esas alternativas). Se usa solo
+   * cuando hay información real que respalde cada punto — nunca para rellenar.
+   */
+  architectureNote?: {
+    /** Título corto (ej: "Arquitectura y por qué no es una app más del mercado") */
+    title: string;
+    /** Puntos concretos: arquitectura, justificación técnica y diferenciación */
+    points: string[];
+  };
 }
 
 /**
@@ -432,6 +446,15 @@ export const PERSONAL_PROJECTS: Project[] = [
         'La revisión de seguridad final (anti-spam, cabeceras HTTP, sanitización de fotos) la hice como una auditoría dirigida: yo definí qué probar (igual que en una auditoría de seguridad real) y usé Claude para ejecutar y documentar cada prueba.'
       ]
     },
+    architectureNote: {
+      title: 'Arquitectura y por qué no es "una tienda online más"',
+      points: [
+        'Arquitectura de 3 partes con un solo propósito: que ninguna pueda comprometer a las otras. La tienda pública es HTML/CSS/JS estático (sin servidor propio ni base de datos que alguien pueda vulnerar); el panel de administración solo escucha en 127.0.0.1 de la computadora de la vendedora (nunca expuesto a internet, ni siquiera a la red Wi-Fi); la app Android es un cliente más del mismo panel. Las tres se sincronizan a través de un bucket privado de Google Cloud Storage, nunca entre sí de forma directa.',
+        'Elegí HTML/CSS/JS puro para la tienda pública (en vez de un framework) a propósito: es el catálogo, no necesita estado ni interactividad compleja, y mientras menos código corra en el navegador de la clienta, menos superficie de ataque hay. Angular/Ionic/Capacitor sí tienen sentido en el panel y la app, donde hace falta manejar formularios, estado y una base de código compartida entre plataformas.',
+        'Plataformas como Tiendanube o Shopify están pensadas para pago en línea y envío con logística propia, y cobran una mensualidad que crece con las ventas (Tiendanube: desde ~$149 MXN/mes en México, más comisiones según el plan). El negocio real de esta clienta es otro: pedidos por WhatsApp y entrega en persona en Guadalupe/Zacatecas, sin checkout ni pasarela de pago. Montar una de esas plataformas habría significado pagar mensualidades por funciones (carrito, pagos, envíos) que el negocio no usa.',
+        'La alternativa más común para un negocio de este tamaño es un catálogo de WhatsApp Business directo (gratis, pero limitado a lo que Meta permite y sin panel de administración propio ni control total del diseño). Esta solución da a la vendedora un catálogo con su propia identidad visual (kawaii, no una plantilla genérica) y un panel que ella controla por completo, sin depender de que un tercero apruebe cada cambio.'
+      ]
+    },
     featured: true,
     displayOrder: 0
   },
@@ -488,6 +511,15 @@ export const PERSONAL_PROJECTS: Project[] = [
         'Para el cálculo de horarios, pedí explícitamente revisar el manejo de horario de verano y cambios de zona horaria con tiempo UTC en vez de horas locales — un error típico que yo ya conocía y que quería evitar desde el diseño, no descubrir después en producción.',
         'Las funciones de accesibilidad (tamaños de letra, temas para daltonismo, volumen reforzado) partieron de pensar primero en quién usa realmente la app — adultos mayores, cuidadores, personas con dificultad visual o auditiva — y usé IA para iterar rápido las variantes de cada tema, no para decidir cuáles hacían falta.',
         'Recién comencé formación de Anthropic sobre el uso profesional de Claude, para seguir afinando este criterio en vez de usar la IA a ciegas.'
+      ]
+    },
+    architectureNote: {
+      title: 'Arquitectura y por qué no es "una app de recordatorios más"',
+      points: [
+        'Angular/Ionic/Capacitor para tener una sola base de código entre la lógica de negocio (cálculo de dosis, accesibilidad) y la capa nativa Android que necesita la alarma; SQLite local para que el tratamiento exista y funcione sin depender de internet; Firebase solo como pieza opcional de la versión Pro (sincronización entre 2 teléfonos), nunca como requisito para usar la app.',
+        'Apps conocidas de este rubro, como Medisafe o MyTherapy, resuelven bien el recordatorio pero están pensadas para el seguimiento general de un tratamiento (reposición de recetas, diario de salud, citas médicas) y en su modelo freemium suelen pedir cuenta o sincronización en la nube incluso para el uso básico. MediTiempo resuelve un problema más específico y, para mí, más crítico: que un atraso real nunca termine en una dosis duplicada o en un cálculo erróneo del resto del tratamiento — por eso existe el "recalcular por atraso" y el modo horario estricto para medicamentos sensibles.',
+        'La versión gratuita funciona completa sin crear cuenta y con los datos cifrados solo en el teléfono: no hay telemetría ni backend propio de por medio para usarla. Eso es distinto del patrón típico de estas apps, donde la cuenta en la nube es parte del flujo inicial aunque el uso sea individual.',
+        'La accesibilidad (tamaños de letra, temas para daltonismo y alto contraste, volumen y vibración reforzados, asistente inicial de configuración) no es un añadido de último momento: se pensó desde el diseño para quien realmente depende de no fallar una dosis — adultos mayores, cuidadores, personas con baja visión o dificultad auditiva — un público que las apps más genéricas de recordatorios no siempre priorizan.'
       ]
     },
     featured: true,
@@ -547,6 +579,15 @@ export const PERSONAL_PROJECTS: Project[] = [
         'Recién comencé formación de Anthropic sobre el uso profesional de Claude, buscando aplicar ese criterio de forma cada vez más consciente.'
       ]
     },
+    architectureNote: {
+      title: 'Arquitectura y por qué no es "un launcher más"',
+      points: [
+        'Angular/Ionic para toda la interfaz de escritorio (menú inicio, barra de tareas, ventanas, explorador de archivos, temas) y Kotlin nativo para lo que Android solo expone a bajo nivel: reemplazar la pantalla de inicio, medir RAM/CPU/GPU en tiempo real y gestionar permisos. Separar ambas capas permite iterar rápido la interfaz sin tocar la parte nativa, y viceversa.',
+        'La mayoría de los launchers que imitan un escritorio Windows (Computer Launcher Pro, Launcher 10, Square Home, entre otros) cambian la apariencia pero no dan control real sobre el consumo de recursos del propio launcher — ni siquiera lo muestran. DemLauncher mide en vivo cuánta RAM/CPU/GPU usa él mismo y da un botón de "boost" para liberar memoria al instante, en vez de solo prometer ser "liviano".',
+        'Reemplazar la pantalla de inicio significa que el launcher puede quedar corriendo todo el tiempo; por eso cada efecto visual (vidrio, desenfoque, temas clásicos) es opcional y desactivable por separado, pensando primero en equipos de gama baja — no en que el modo "bonito" sea obligatorio.',
+        'Sin cuentas, sin nube y sin telemetría: los datos quedan cifrados en el teléfono con SQLCipher (AES-256) y claves en el Android Keystore, y los únicos permisos pedidos son los que la función activa en ese momento realmente necesita — no todos de entrada al instalar, como suele pedir un launcher genérico.'
+      ]
+    },
     featured: true,
     displayOrder: 2
   },
@@ -596,6 +637,14 @@ export const PERSONAL_PROJECTS: Project[] = [
       'Que el agente de inventario reporte software/hardware de forma confiable sin depender de Active Directory, que muchas organizaciones pequeñas no tienen configurado',
       'Definir qué sí y qué no cubre el sistema a propósito (sin mesa de ayuda, sin licenciamiento, sin gestión de servidores) para mantenerlo simple de poner en marcha'
     ],
+    architectureNote: {
+      title: 'Arquitectura y por qué no es "un GLPI o Snipe-IT más"',
+      points: [
+        'Arquitectura clásica en capas con Django: el ORM modela trabajadores, equipos, impresoras y su jerarquía (sede → piso → departamento → puesto) sin una sola consulta SQL armada a mano; PostgreSQL maneja bien esas relaciones jerárquicas; el agente de inventario es un proceso aparte en PowerShell, autenticado con su propio token por equipo, separado del login humano para que nunca comparta privilegios con una cuenta de persona.',
+        'Django se eligió por su ORM maduro y su capa de seguridad ya integrada (CSRF, autoescape) en vez de armar esas protecciones desde cero; PostgreSQL por ser gratuito, robusto y sin límite práctico de relaciones para una jerarquía de mando sin tope de niveles.',
+        'GLPI hace dos trabajos a la vez (inventario + mesa de ayuda con buenas prácticas ITIL) y, según análisis de proveedores del rubro, exige más conocimiento técnico para instalar, hospedar y mantener. Snipe-IT es más simple y se enfoca en seguir licencias y activos a lo largo de su ciclo de vida, pero no en la pregunta que más le importa a un técnico de soporte en terreno: "¿dónde está físicamente este equipo ahora mismo y quién lo tiene?". Ledger TI existe para responder exactamente esa pregunta, sin forzar a una organización pequeña sin equipo de TI dedicado a instalar y mantener una mesa de ayuda completa que no necesita.'
+      ]
+    },
     featured: true,
     displayOrder: 3
   },

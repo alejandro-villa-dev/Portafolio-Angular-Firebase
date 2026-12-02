@@ -1050,6 +1050,28 @@
   color: #6C5CE7;
 }
 
+// Sección "Arquitectura y diferenciación de mercado": acento teal, distinto
+// del morado de IA y del ámbar de disponibilidad.
+.architecture-note-section {
+  padding: var(--spacing-lg);
+  background: rgba(13, 148, 136, 0.06);
+  border: 1px solid rgba(13, 148, 136, 0.25);
+  border-radius: var(--border-radius-lg);
+
+  .modal-section-title {
+    border-bottom-color: #0D9488;
+  }
+
+  .section-icon {
+    color: #0D9488;
+    font-size: 1.1em;
+  }
+}
+
+.architecture-note-list .architecture-icon {
+  color: #0D9488;
+}
+
 // Sección "Disponibilidad" (proyectos sin enlaces públicos): acento ámbar,
 // coherente con la idea de "en construcción", distinto del morado de IA.
 .availability-section {
