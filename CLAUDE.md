@@ -168,6 +168,78 @@ nuevo dentro de un `ion-modal`:**
    pointer events"). Se resolvió poniendo el botón en el flujo normal (flex-column, `align-self:
    flex-end`, justo encima de la imagen) en vez de posicionarlo absoluto.
 
+**Navegación anterior/siguiente del lightbox (mismo día, pedido explícito del usuario):** el estado
+pasó de `selectedScreenshot: string` a `selectedScreenshotIndex: number | null` para poder calcular
+la imagen anterior/siguiente (`prevScreenshot()`/`nextScreenshot()`, circular con `%`), con flechas
+visibles solo si hay más de una captura y soporte de teclado (`ArrowLeft`/`ArrowRight`, y `Escape`
+ahora cierra primero el lightbox si está abierto, no el modal completo). **Gotcha encontrada**: las
+flechas puestas en el flujo normal junto a la imagen (flex-row) desbordaban el ancho limitado del
+`ion-modal` (~600px) cuando la imagen era ancha, y el click en la flecha izquierda caía fuera del
+`.modal-wrapper`, sobre el backdrop del propio `ion-modal` — mismo síntoma que el punto 2 de arriba,
+pero por overflow de layout, no por anidación. Se resolvió sacando las flechas del flujo y anclándolas
+con `position: absolute` a los bordes del `.screenshot-lightbox` (que es `position: fixed`, por lo que
+ya es containing block), en vez de dejarlas empujando el ancho junto a la imagen.
+
+## Contraste de colores de marca en modo oscuro (2026-12-02)
+
+El usuario reportó (captura real) que los tags de tecnología de la card (`.tech-tag`) se veían con el
+texto/ícono casi invisible en dark mode — colores de marca muy oscuros como Django (`#092E20`) quedan
+sin contraste sobre el fondo oscuro de `var(--ion-background-color-secondary)`. Esto afectaba a
+**cualquier** tecnología con color de marca oscuro en cualquier proyecto, no solo a Django/Ledger TI.
+Solución: en vez de `[style.color]="tech.color"` inline (que no se puede sobreescribir fácil desde
+CSS), se pasa el color como custom property `[style.--tech-color]="tech.color"` y el SCSS define
+`color: var(--tech-color)` con un override `color-mix(in srgb, var(--tech-color) 55%, white)` dentro
+de `:host-context(.dark-theme) &` (la clase de dark mode vive en `<body>`/`<html>`, ver
+`theme.service.ts`). Se aplicó igual a `.modal-tech-icon` y al borde de `.modal-tech-item` (antes
+`[style.border-color]` inline, ahora también vía `--tech-color`). En modo claro no cambia nada.
+
+## Tamaño del modal de detalles en desktop (2026-12-02)
+
+El usuario reportó que en PC el modal de "DETALLES" de un proyecto se veía muy chico (un card
+centrado de ancho fijo ~600px con mucho espacio vacío alrededor y scroll interno apretado), mientras
+que en mobile Ionic ya lo mostraba ocupando toda la pantalla (correcto, no tocar ese caso). Causa: sin
+breakpoints ni CSS custom properties, Ionic usa un tamaño de "card" de escritorio fijo y chico por
+defecto. Solución: clase `project-detail-modal` en el `<ion-modal>` + `@media (min-width: 768px)` en
+el SCSS del componente seteando `--width: 90vw; --max-width: 960px; --height: 88vh; --max-height:
+900px; --border-radius: 16px`. Como son custom properties, atraviesan el shadow DOM de Ionic sin
+necesitar `::part()` ni `::ng-deep`. Por debajo de 768px no se aplica nada, así que el comportamiento
+mobile (ya correcto) queda intacto.
+
+## Conversión de imágenes a WebP (2026-12-02)
+
+A pedido explícito del usuario ("convertir las imágenes en un formato más liviano"), las 7 imágenes de
+Ledger TI (5 capturas + logo + ícono) se convirtieron de PNG a WebP con `sharp` (`quality: 82`):
+~1.3 MB combinados bajaron a ~230 KB, sin pérdida de calidad perceptible (verificado visualmente,
+incluido el CAPTCHA del login que sigue legible). Se actualizaron las 7 referencias en
+`project.model.ts` y se eliminaron los PNG originales del repo. **El resto de imágenes del portafolio
+(anteriores a esta sesión) siguen en PNG/JPG — no se tocaron porque no fue lo pedido; si el usuario
+quiere extender la conversión a todo el sitio, hay que pedirlo explícitamente** (es un cambio de mayor
+alcance, no asumir que aplica a todo el portafolio por extensión).
+
+## Sección "Arquitectura y diferenciación de mercado" (2026-12-02)
+
+A pedido explícito del usuario (quería que los proyectos mostraran "la arquitectura implementada",
+"por qué usar estas tecnologías en dichos proyectos", "qué intentan cumplir" y "por qué no son una app
+más del mercado"), se agregó el campo opcional `architectureNote?: { title: string; points: string[] }`
+al modelo `Project` (mismo patrón que `aiCollaboration`), relleno en los 4 proyectos nuevos: Ledger TI,
+MediTiempo, DemLauncher y La Boutique de la Tichier. Se renderiza en el modal de detalles entre "Stack
+Tecnológico" y "Capturas de Pantalla", con acento teal (`#0D9488`) propio para distinguirlo del morado
+de IA y el ámbar de disponibilidad.
+
+**Antes de escribir el contenido se preguntó explícitamente al usuario el alcance** (a qué proyectos
+aplicar, y si investigar competidores reales por internet o que él los diera) — confirmó los 4
+proyectos y que investigara yo. La comparación con cada "alternativa de mercado" se basa en
+características **verificadas por búsqueda web** (no inventadas): GLPI/Snipe-IT para Ledger TI (GLPI
+hace inventario+mesa de ayuda ITIL y exige más conocimiento técnico para mantenerlo, según análisis de
+proveedores del rubro; Snipe-IT es más simple pero enfocado en licencias/activos, no en localización
+física), Medisafe/MyTherapy para MediTiempo (ambas con modelo freemium que suele pedir cuenta/nube
+incluso para uso básico), launchers estilo Windows (Computer Launcher Pro, Launcher 10, Square Home)
+para DemLauncher (la mayoría solo cambian la apariencia sin monitoreo real de recursos), y
+Tiendanube/catálogos de WhatsApp Business para La Boutique de la Tichier (Tiendanube cobra mensualidad
+desde ~$149 MXN que crece con las ventas, pensada para checkout con pago en línea que este negocio no
+usa). **Si se agrega un proyecto nuevo con este campo, repetir el mismo patrón: preguntar alcance,
+investigar competidores reales antes de comparar, nunca inventar características de terceros.**
+
 ## Gaps conocidos / deuda técnica
 
 - **`education.model.ts` no se renderiza en ningún componente.** Tiene datos reales (título DuocUC,
