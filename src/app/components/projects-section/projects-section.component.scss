@@ -1042,6 +1042,36 @@
   color: #6C5CE7;
 }
 
+// Sección "Disponibilidad" (proyectos sin enlaces públicos): acento ámbar,
+// coherente con la idea de "en construcción", distinto del morado de IA.
+.availability-section {
+  padding: var(--spacing-lg);
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: var(--border-radius-lg);
+
+  .modal-section-title {
+    border-bottom-color: #F59E0B;
+  }
+}
+
+.availability-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  margin: 0;
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--ion-text-color);
+
+  ion-icon {
+    flex-shrink: 0;
+    font-size: 1.3rem;
+    color: #F59E0B;
+    margin-top: 2px;
+  }
+}
+
 .modal-description {
   font-size: var(--font-size-base);
   color: var(--ion-text-color-secondary);
@@ -1162,19 +1192,60 @@
   cursor: zoom-out;
   overflow: auto;
 
-  img {
-    max-width: 100%;
-    max-height: 100%;
-    border-radius: var(--border-radius-md);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-    cursor: default;
-  }
-
   .lightbox-close {
     align-self: flex-end;
     --color: #fff;
     font-size: 1.5rem;
     flex-shrink: 0;
+  }
+
+  .lightbox-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: calc(100% - 80px);
+    min-height: 0;
+    cursor: default;
+  }
+
+  img {
+    max-width: 100%;
+    max-height: 65vh;
+    border-radius: var(--border-radius-md);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    cursor: default;
+  }
+
+  // Ancladas a los bordes del overlay (no al ancho de la imagen): un ion-modal
+  // puede ser angosto (~600px) y un layout en flujo normal junto a la imagen
+  // desbordaba fuera del modal-wrapper, haciendo que el click cayera sobre el
+  // backdrop del ion-modal en vez del botón.
+  .lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    --color: #fff;
+    font-size: 2rem;
+    z-index: 1;
+  }
+
+  .lightbox-prev {
+    left: var(--spacing-sm);
+  }
+
+  .lightbox-next {
+    right: var(--spacing-sm);
+  }
+
+  .lightbox-counter {
+    position: absolute;
+    bottom: var(--spacing-md);
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: var(--font-size-sm);
+    opacity: 0.8;
   }
 }
 

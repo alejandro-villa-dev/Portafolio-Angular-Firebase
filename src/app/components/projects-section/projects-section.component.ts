@@ -44,8 +44,9 @@ public window = window;
   public animationsLoaded = false;
   public selectedProject: Project | null = null;
 
-  // Captura ampliada (lightbox) dentro del modal de detalles de proyecto
-  public selectedScreenshot: string | null = null;
+  // Captura ampliada (lightbox) dentro del modal de detalles de proyecto.
+  // Se guarda el índice (no la URL) para poder navegar a la anterior/siguiente sin cerrar el visor.
+  public selectedScreenshotIndex: number | null = null;
 
   // NUEVO: Filtro secundario por área profesional (Desarrollo/Datos/Sistemas-Soporte).
   // Es independiente del filtro por categoría: un proyecto puede aparecer en varias áreas.
@@ -156,7 +157,28 @@ ngOnDestroy(): void {
    */
   @HostListener('document:keydown.escape')
   onEscapeKey(): void {
+    if (this.selectedScreenshotIndex !== null) {
+      this.closeScreenshot();
+      return;
+    }
     this.closeAllModals();
+  }
+
+  /**
+   * Navegación por teclado del lightbox de capturas (solo si está abierto)
+   */
+  @HostListener('document:keydown.arrowright')
+  onArrowRightKey(): void {
+    if (this.selectedScreenshotIndex !== null) {
+      this.nextScreenshot();
+    }
+  }
+
+  @HostListener('document:keydown.arrowleft')
+  onArrowLeftKey(): void {
+    if (this.selectedScreenshotIndex !== null) {
+      this.prevScreenshot();
+    }
   }
 
   /**
@@ -330,15 +352,15 @@ ngOnDestroy(): void {
    */
   closeProjectDetail(): void {
     this.selectedProject = null;
-    this.selectedScreenshot = null;
+    this.selectedScreenshotIndex = null;
     this.cdr.detectChanges();
   }
 
   /**
    * Abre una captura de pantalla ampliada (lightbox) dentro del modal de detalles
    */
-  openScreenshot(url: string): void {
-    this.selectedScreenshot = url;
+  openScreenshot(index: number): void {
+    this.selectedScreenshotIndex = index;
     this.cdr.detectChanges();
   }
 
@@ -346,7 +368,27 @@ ngOnDestroy(): void {
    * Cierra la captura ampliada sin cerrar el modal de detalles
    */
   closeScreenshot(): void {
-    this.selectedScreenshot = null;
+    this.selectedScreenshotIndex = null;
+    this.cdr.detectChanges();
+  }
+
+  /**
+   * Pasa a la siguiente captura del lightbox (circular), sin cerrar el visor
+   */
+  nextScreenshot(): void {
+    const total = this.selectedProject?.images.screenshots.length ?? 0;
+    if (this.selectedScreenshotIndex === null || total === 0) return;
+    this.selectedScreenshotIndex = (this.selectedScreenshotIndex + 1) % total;
+    this.cdr.detectChanges();
+  }
+
+  /**
+   * Pasa a la captura anterior del lightbox (circular), sin cerrar el visor
+   */
+  prevScreenshot(): void {
+    const total = this.selectedProject?.images.screenshots.length ?? 0;
+    if (this.selectedScreenshotIndex === null || total === 0) return;
+    this.selectedScreenshotIndex = (this.selectedScreenshotIndex - 1 + total) % total;
     this.cdr.detectChanges();
   }
 

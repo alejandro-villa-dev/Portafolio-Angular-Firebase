@@ -64,12 +64,17 @@ vive fuera de este repo** (no lo copies tal cual al portafolio, pero sí consúl
 | La Boutique de la Tichier | `C:\proyectos persoales\la boutique de la tichier` | Repo privado. Sitio público real: https://laboutiquedelatichier.web.app (cliente real, papelería en Guadalupe/Zacatecas, México) |
 | Ledger TI | `C:\proyectos persoales\Django\Ledger-TI` | Repo privado (Django). Ver sección dedicada más abajo para el detalle completo de cómo se agregó (capturas, logo, seguridad de los datos de prueba). |
 
-Los repos `alejandro-villa-dev/MediTiempo`, `DemLauncher`, `La-boutique-de-la-tichier` están
-confirmados **privados** (404 en la API pública de GitHub) — no enlazar "Ver código" para ninguno de
-esos 3. **Ledger TI es la única excepción a propósito**: también es privado, pero el usuario pidió
-explícitamente (2026-12-02) dejar la URL del repo en `links.repository` de todas formas ("tienes el
-acceso directamente a los archivos, así que no necesitas el repositorio más que la URL para dejarla
-en el proyecto") — no quitar ese link asumiendo que es un error igual a los otros 3.
+Los repos `alejandro-villa-dev/MediTiempo`, `DemLauncher`, `La-boutique-de-la-tichier` y `Ledger-TI`
+están confirmados **privados** (404 en la API pública de GitHub) — no enlazar "Ver código" para
+ninguno de los 4. **Corrección (2026-12-02, mismo día):** en un primer momento el usuario pidió dejar
+la URL del repo de Ledger TI en `links.repository` de todas formas ("tienes el acceso directamente a
+los archivos, así que no necesitas el repositorio más que la URL para dejarla en el proyecto"), pero
+luego corrigió eso explícitamente: el repositorio es privado y por eso NO debe mostrarse el botón
+"Ver Código Fuente" — la instrucción vigente es la segunda. `links.repository` de Ledger TI quedó
+vacío (`links: {}`) y en su lugar se agregó `availabilityNote` (campo nuevo del modelo, ver
+`project.model.ts`) con el mensaje real que el usuario pidió comunicar: que el sistema está en
+desarrollo y busca terminarlo para venderlo. Se renderiza en una sección "Disponibilidad" del modal de
+detalles (acento ámbar) cuando el proyecto no tiene ningún link público.
 
 ## Ledger TI: cómo se agregó al portafolio (2026-12-02)
 
@@ -134,10 +139,13 @@ ningún lado — gap preexistente, análogo al de `images.logo`/`education.model
 explícitamente "añadir algunas fotos", se construyó la UI que faltaba en
 `projects-section.component.{html,scss,ts}`: una sección "Capturas de Pantalla" (grid de miniaturas)
 dentro del modal de detalles de proyecto, entre "Stack Tecnológico" y "Enlaces del Proyecto", con un
-lightbox a pantalla completa al hacer click en una miniatura (`selectedScreenshot`,
-`openScreenshot()`/`closeScreenshot()` en el `.ts`, siguiendo el mismo patrón de `cdr.detectChanges()`
-ya establecido para componentes lazy-loaded). Esto beneficia a todos los proyectos con `screenshots`
-poblado, no solo a Ledger TI.
+lightbox a pantalla completa al hacer click en una miniatura. El estado se guarda como
+`selectedScreenshotIndex: number | null` (no la URL) para poder navegar a la anterior/siguiente sin
+cerrar el visor (`openScreenshot(i)`/`closeScreenshot()`/`nextScreenshot()`/`prevScreenshot()` en el
+`.ts`, con flechas visibles en el lightbox cuando hay más de una captura y soporte de teclado
+`ArrowLeft`/`ArrowRight`/`Escape`, siguiendo el mismo patrón de `cdr.detectChanges()` ya establecido
+para componentes lazy-loaded). Esto beneficia a todos los proyectos con `screenshots` poblado, no solo
+a Ledger TI.
 
 **Dos problemas de integración con Ionic, ya resueltos — tenerlos en cuenta para cualquier overlay
 nuevo dentro de un `ion-modal`:**

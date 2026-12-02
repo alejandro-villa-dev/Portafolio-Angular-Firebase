@@ -106,6 +106,15 @@ export interface Project {
     /** Puntos concretos del proceso, en primera persona */
     points: string[];
   };
+
+  /**
+   * Nota de disponibilidad para proyectos sin enlaces públicos (repo privado sin
+   * publicar, sin demo en vivo, etc.). Se muestra en el modal de detalles en vez
+   * de la sección "Enlaces del Proyecto" cuando no hay ningún link disponible.
+   * Pensada para comunicar intención real (ej: "busco terminarlo y venderlo"),
+   * nunca para rellenar un hueco con texto genérico.
+   */
+  availabilityNote?: string;
 }
 
 /**
@@ -557,9 +566,8 @@ export const PERSONAL_PROJECTS: Project[] = [
       { name: 'JavaScript', category: 'frontend', icon: 'logo-javascript', color: '#f7df1e' },
       { name: 'PowerShell', category: 'tools', icon: 'terminal-outline', color: '#5391FE' }
     ],
-    links: {
-      repository: 'https://github.com/alejandro-villa-dev/Ledger-TI'
-    },
+    links: {},
+    availabilityNote: 'El repositorio es privado: este sistema todavía está en desarrollo y no está publicado. El objetivo es terminarlo y ofrecerlo como producto — si tu organización necesita algo así, hablemos.',
     images: {
       thumbnail: 'assets/images/ledger-ti-logo.png',
       logo: 'assets/images/ledger-ti-icono.png',
