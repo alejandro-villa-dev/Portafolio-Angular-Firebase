@@ -44,6 +44,9 @@ public window = window;
   public animationsLoaded = false;
   public selectedProject: Project | null = null;
 
+  // Captura ampliada (lightbox) dentro del modal de detalles de proyecto
+  public selectedScreenshot: string | null = null;
+
   // NUEVO: Filtro secundario por área profesional (Desarrollo/Datos/Sistemas-Soporte).
   // Es independiente del filtro por categoría: un proyecto puede aparecer en varias áreas.
   public activeArea: ProjectArea | 'all' = 'all';
@@ -327,6 +330,23 @@ ngOnDestroy(): void {
    */
   closeProjectDetail(): void {
     this.selectedProject = null;
+    this.selectedScreenshot = null;
+    this.cdr.detectChanges();
+  }
+
+  /**
+   * Abre una captura de pantalla ampliada (lightbox) dentro del modal de detalles
+   */
+  openScreenshot(url: string): void {
+    this.selectedScreenshot = url;
+    this.cdr.detectChanges();
+  }
+
+  /**
+   * Cierra la captura ampliada sin cerrar el modal de detalles
+   */
+  closeScreenshot(): void {
+    this.selectedScreenshot = null;
     this.cdr.detectChanges();
   }
 

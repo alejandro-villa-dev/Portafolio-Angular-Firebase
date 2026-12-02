@@ -277,7 +277,7 @@ export const ALEJANDRO_PROJECTS: Project[] = [
       'Análisis de procesos complejos existentes'
     ],
     featured: true,
-    displayOrder: 3
+    displayOrder: 4
   },
   {
     id: 'sistema-unidad-territorial',
@@ -321,7 +321,7 @@ export const ALEJANDRO_PROJECTS: Project[] = [
       'Implementación de autenticación y autorización robusta'
     ],
     featured: true,
-    displayOrder: 4
+    displayOrder: 5
   },
   {
     id: 'deteccion-registros-duplicados',
@@ -359,7 +359,7 @@ export const ALEJANDRO_PROJECTS: Project[] = [
       'Documentar el proceso para que fuera repetible antes del lanzamiento del portal'
     ],
     featured: true,
-    displayOrder: 5
+    displayOrder: 6
   }
 ];
 
@@ -542,6 +542,56 @@ export const PERSONAL_PROJECTS: Project[] = [
     displayOrder: 2
   },
   {
+    id: 'ledger-ti',
+    title: 'Ledger TI - Inventario y Localización de Activos',
+    shortDescription: 'Sistema web (Django) para que soporte N2 ubique en segundos qué equipo tiene cada trabajador y dónde está, desde el celular. En desarrollo, pensado para ofrecerlo como producto.',
+    fullDescription: 'Sistema de inventario TI pensado para organizaciones pequeñas/medianas (clínicas, colegios, municipalidades) que hoy no tienen ningún control centralizado de sus equipos. Resuelve un problema puntual y acotado a propósito: que un técnico de soporte N2 pueda consultar desde cualquier dispositivo, incluido el celular en terreno, qué trabajador tiene asignado cada equipo o impresora y su ubicación física exacta (sede → piso → departamento → puesto) — no intenta ser una mesa de ayuda completa ni un gestor de licenciamiento. Un agente opcional (script para Windows, sin dependencias) reporta solo el hardware/SO/software de cada equipo al encenderlo, instalarse y cada 8 horas, sin depender de Active Directory. El acceso está protegido con roles separados, CAPTCHA local, bloqueo automático por intentos fallidos en 3 niveles (cuenta/IP/sesión) y auditoría completa de accesos y cambios — construido así desde el inicio, no agregado después. Por ahora corre localmente sobre PostgreSQL mientras se termina de pulir; la arquitectura (Django + PostgreSQL, sin nada atado a un solo servidor) permite tanto una instalación local controlada por el propio cliente como una versión alojada en la nube, según lo que cada organización prefiera. Frente a alternativas ya instaladas como GLPI o Snipe-IT (ambas de código abierto y gratuitas, pero con un alcance mucho más amplio —mesa de ayuda, licenciamiento, CMDB completo— que vuelve su puesta en marcha más compleja para una organización pequeña sin equipo de TI dedicado), la idea de Ledger TI es ser deliberadamente más simple: resolver bien un solo problema (dónde está cada equipo y quién lo tiene) en vez de intentar cubrirlo todo. Falta por resolver antes de poder ofrecerlo como producto: que dar de baja a un trabajador desactive automáticamente su cuenta de acceso (hoy es manual, es el hallazgo de seguridad más importante pendiente), sincronización opcional con Active Directory, y definir cómo se vería el cobro por cantidad de dispositivos.',
+    category: 'personal',
+    areas: ['development', 'support', 'data'],
+    type: 'web-application',
+    technologies: [
+      { name: 'Django', version: '6.0', category: 'backend', icon: 'code-slash-outline', color: '#092E20' },
+      { name: 'Python', version: '3.10+', category: 'backend', icon: 'logo-python', color: '#3776AB' },
+      { name: 'PostgreSQL', category: 'database', icon: 'server-outline', color: '#336791' },
+      { name: 'Bootstrap', category: 'frontend', icon: 'apps-outline', color: '#7952b3' },
+      { name: 'JavaScript', category: 'frontend', icon: 'logo-javascript', color: '#f7df1e' },
+      { name: 'PowerShell', category: 'tools', icon: 'terminal-outline', color: '#5391FE' }
+    ],
+    links: {
+      repository: 'https://github.com/alejandro-villa-dev/Ledger-TI'
+    },
+    images: {
+      thumbnail: 'assets/images/ledger-ti-logo.png',
+      logo: 'assets/images/ledger-ti-icono.png',
+      screenshots: [
+        'assets/images/ledger-ti-dashboard-general.png',
+        'assets/images/ledger-ti-dashboard-equipos.png',
+        'assets/images/ledger-ti-ficha-trabajador.png',
+        'assets/images/ledger-ti-ficha-equipo.png',
+        'assets/images/ledger-ti-login.png'
+      ]
+    },
+    dates: {
+      startDate: new Date('2026-03-03')
+    },
+    role: 'Desarrollador Full Stack (backend Django + frontend Bootstrap/JS + agente de inventario en PowerShell)',
+    status: 'in-development',
+    achievements: [
+      'Dashboards con KPIs y filtros combinables (Sede/Departamento/Piso/Estado) para Personal, Equipos e Impresoras, con exportación a CSV y Excel',
+      'Agente de inventario automático (compilado como .exe) que reporta hardware, sistema operativo y software instalado sin cargar nada a mano, autenticado con un token propio por equipo separado del login humano',
+      'Control de acceso por roles (Administrador TI / Trabajador TI) con bloqueo automático por intentos fallidos en 3 niveles a la vez (cuenta, IP y sesión) y auditoría completa de logins, bloqueos y cambios sobre cuentas',
+      'Cadena de mando completa entre trabajadores (jefe directo sin límite de niveles) con reasignación automática de subordinados al dar de baja a un jefe',
+      '100% ORM de Django (sin una sola consulta SQL armada a mano) y CSRF/autoescape activos en todo el sitio'
+    ],
+    challenges: [
+      'Diseñar la auditoría y el control de acceso completos desde cero (no estaba contemplado en el plan original del proyecto) sin frenar el resto del desarrollo',
+      'Que el agente de inventario reporte software/hardware de forma confiable sin depender de Active Directory, que muchas organizaciones pequeñas no tienen configurado',
+      'Definir qué sí y qué no cubre el sistema a propósito (sin mesa de ayuda, sin licenciamiento, sin gestión de servidores) para mantenerlo simple de poner en marcha'
+    ],
+    featured: true,
+    displayOrder: 3
+  },
+  {
     id: 'carrito-control',
     title: 'CarritoControl - App de Compras y Presupuesto',
     shortDescription: 'App Android nativa para organizar compras y controlar el presupuesto, 100% offline y sin cuentas de usuario',
@@ -579,7 +629,7 @@ export const PERSONAL_PROJECTS: Project[] = [
       'Definición de un modelo freemium simple (límite de listas y productos) sin sistema de cuentas'
     ],
     featured: true,
-    displayOrder: 6
+    displayOrder: 7
   },
   {
     id: 'ast-digital-formulario',
@@ -616,7 +666,7 @@ export const PERSONAL_PROJECTS: Project[] = [
       'Balancear simplicidad de uso con validaciones robustas en poco tiempo'
     ],
     featured: false,
-    displayOrder: 7
+    displayOrder: 8
   },
   {
     id: 'portafolio-personal',
@@ -657,7 +707,7 @@ export const PERSONAL_PROJECTS: Project[] = [
       'Configurar reglas de Firestore seguras para el formulario de contacto sin exponer datos'
     ],
     featured: true,
-    displayOrder: 8
+    displayOrder: 9
   }
 ];
 
@@ -712,7 +762,7 @@ export const CREATIVE_PROJECTS: Project[] = [
       'Coherencia narrativa entre los 11 niveles'
     ],
     featured: true,
-    displayOrder: 9,
+    displayOrder: 10,
     videoUrl: 'https://youtu.be/VzD9NT5F_Z0',
     wadAvailable: true,
     modalBackgroundImage: 'assets/wads/wad_11niveles.png',
@@ -773,7 +823,7 @@ export const CREATIVE_PROJECTS: Project[] = [
       'Mantener jugabilidad fluida'
     ],
     featured: true,
-    displayOrder: 10,
+    displayOrder: 11,
     videoUrl: 'https://youtu.be/5-E392uGTj8',
     wadAvailable: false,
     modalBackgroundImage: 'assets/wads/wad_video.png',
@@ -824,7 +874,7 @@ export const CREATIVE_PROJECTS: Project[] = [
       'Configuración y despliegue del sitio con GitHub Pages'
     ],
     featured: true,
-    displayOrder: 11
+    displayOrder: 12
   }
 ];
 

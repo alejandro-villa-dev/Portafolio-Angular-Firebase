@@ -448,6 +448,21 @@
             </div>
           </div>
 
+          <!-- Galería de capturas de pantalla -->
+          <div class="modal-section" *ngIf="selectedProject.images.screenshots.length > 0">
+            <h5 class="modal-section-title">Capturas de Pantalla</h5>
+            <div class="modal-screenshots-grid">
+              <img
+                *ngFor="let screenshot of selectedProject.images.screenshots"
+                [src]="screenshot"
+                [alt]="selectedProject.title"
+                class="modal-screenshot-thumb"
+                loading="lazy"
+                (click)="openScreenshot(screenshot)"
+              />
+            </div>
+          </div>
+
           <!-- Enlaces del proyecto -->
           <div class="modal-section" *ngIf="hasAvailableLinks(selectedProject)">
             <h5 class="modal-section-title">Enlaces del Proyecto</h5>
@@ -496,6 +511,25 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- Lightbox: captura de pantalla ampliada. Vive dentro del ion-content para
+             que Ionic no lo trate como "click afuera" y cierre el modal padre; el navegador
+             reinterpreta position:fixed como relativo al modal-wrapper transformado por Ionic,
+             así que igual cubre toda el área del modal. -->
+        <div
+          class="screenshot-lightbox"
+          *ngIf="selectedScreenshot"
+          (click)="closeScreenshot()"
+        >
+          <img [src]="selectedScreenshot" alt="Captura ampliada" (click)="$event.stopPropagation()" />
+          <ion-button
+            class="lightbox-close"
+            fill="clear"
+            (click)="closeScreenshot(); $event.stopPropagation()"
+          >
+            <ion-icon name="close" slot="icon-only"></ion-icon>
+          </ion-button>
         </div>
       </ion-content>
     </ng-template>

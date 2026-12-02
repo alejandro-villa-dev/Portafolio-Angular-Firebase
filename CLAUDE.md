@@ -52,7 +52,7 @@ Ionicon), renderizado en `projects-section.component.html`/`.scss`. Sigue la mis
 TypeScript, etc.). Si se agrega una tecnología nueva a cualquier proyecto, hay que asignarle su
 `icon` siguiendo esa misma convención — no dejarla sin ícono.
 
-## Los 3 proyectos nuevos: dónde está la fuente real
+## Los 4 proyectos nuevos: dónde está la fuente real
 
 Si necesitas más detalle, descripción o verificar algo de estos proyectos, **el código fuente real
 vive fuera de este repo** (no lo copies tal cual al portafolio, pero sí consúltalo para no inventar):
@@ -62,9 +62,103 @@ vive fuera de este repo** (no lo copies tal cual al portafolio, pero sí consúl
 | MediTiempo | `C:\proyectos persoales\MediTiempo` | Repo privado en GitHub. Capturas reales en `marca/capturas-play/telefono/`. Sitio público: https://meditiempo-abc78.web.app |
 | DemLauncher | `C:\proyectos persoales\DemLauncher` | Repo privado. Sin publicar en Play Store, pero tiene demo web real en https://demlauncher.web.app/ (ya enlazada en `links.live` del proyecto). Capturas usadas = diseño de referencia oficial `docs/DemLauncher-diseno.html` (no es la app corriendo de verdad; no hay emulador Android en este entorno) |
 | La Boutique de la Tichier | `C:\proyectos persoales\la boutique de la tichier` | Repo privado. Sitio público real: https://laboutiquedelatichier.web.app (cliente real, papelería en Guadalupe/Zacatecas, México) |
+| Ledger TI | `C:\proyectos persoales\Django\Ledger-TI` | Repo privado (Django). Ver sección dedicada más abajo para el detalle completo de cómo se agregó (capturas, logo, seguridad de los datos de prueba). |
 
-Los 3 repos (`alejandro-villa-dev/MediTiempo`, `DemLauncher`, `La-boutique-de-la-tichier`) están
-confirmados **privados** (404 en la API pública de GitHub) — no enlazar "Ver código" para ninguno.
+Los repos `alejandro-villa-dev/MediTiempo`, `DemLauncher`, `La-boutique-de-la-tichier` están
+confirmados **privados** (404 en la API pública de GitHub) — no enlazar "Ver código" para ninguno de
+esos 3. **Ledger TI es la única excepción a propósito**: también es privado, pero el usuario pidió
+explícitamente (2026-12-02) dejar la URL del repo en `links.repository` de todas formas ("tienes el
+acceso directamente a los archivos, así que no necesitas el repositorio más que la URL para dejarla
+en el proyecto") — no quitar ese link asumiendo que es un error igual a los otros 3.
+
+## Ledger TI: cómo se agregó al portafolio (2026-12-02)
+
+Proyecto nuevo agregado a pedido explícito del usuario (quiere eventualmente venderlo). Entrada en
+`project.model.ts` con `id: 'ledger-ti'`, `displayOrder: 3` (insertado justo después de
+`demlauncher`; se renumeraron +1 TODOS los demás proyectos desde el 3 en adelante, incluyendo los de
+`CREATIVE_PROJECTS` — `displayOrder` es un ranking global entre los 3 arrays, no por array, ver
+`getFeaturedProjects()`/`getProjectsByArea()`). `status: 'in-development'` (correcto, no tocar sin que
+el usuario confirme que ya se puede vender/desplegar).
+
+**Capturas reales**: el sistema no tenía ninguna captura (`README.md` del repo real lo marcaba como
+"Pendiente"). Se armaron levantando el servidor Django local de verdad (no mockups): se inició el
+servicio `postgresql-x64-18` (estaba detenido, requirió que el usuario lo iniciera como administrador
+— esta sesión no tiene permisos para `Start-Service`/`net start`), se creó un superusuario temporal
+(`temp_screenshot`, luego renombrado a `Admin` para que se viera mejor en la barra de navegación,
+**eliminado al terminar**) y se generó una sesión autenticada directamente en la base de datos
+(`SessionStore` de Django) para saltarse el CAPTCHA del login al tomar las capturas del panel.
+Capturas tomadas con Playwright (instalado solo en el scratchpad de la sesión, no es dependencia del
+portafolio) contra `http://127.0.0.1:8000`.
+
+**Cuidado con los datos de prueba al elegir qué capturar — ya filtrado, pero queda como advertencia
+para una próxima tanda de capturas**: la base de datos de prueba de Ledger TI tiene nombres y fotos
+puestos por el propio usuario como broma (`Trabajador` id=1 "El Perro Chocolo Chocolito", fotos
+`demi.png`/`el_consejo.jpg` que el usuario borró del disco él mismo porque "estaban mal" — dejaban la
+foto rota en la UI). Se reemplazaron esas 2 fotos por avatares genéricos (iniciales "EC"/"AV" sobre
+fondo degradado azul, generados con Playwright, sin pretender ser fotos reales) para que no quede un
+ícono de imagen rota. Más importante: **el `Trabajador` id=2 es el propio Alejandro Villa con su
+teléfono real** (`+56920913551`, patrón real chileno, no un número de prueba) — nunca usar ese
+registro para una captura pública. Para la ficha de trabajador/equipo que sí se usó en el portafolio
+se eligió en cambio un trabajador del fixture de prueba real (`id_trabajador=4120`, "Matías Muñoz
+Castillo", correo `prueba.matias.munoz@empresa-prueba.cl`, claramente marcado como ficticio) y su
+equipo asociado (`id_equipo=4202`, "[PRUEBA] PC-0002"). Si se vuelve a necesitar capturas de este
+sistema, repetir ese filtro: nunca un registro con datos reales de una persona real, y evitar nombres-
+broma en primer plano.
+
+**Logo/ícono**: el usuario subió assets de marca reales a `static/img/` del repo de Ledger TI
+(`logo-ledger-ti.png` horizontal y `icono-ledger-ti.png` cuadrado, más favicons) — no son un ícono
+genérico de Ionicons como se había planeado antes de que aparecieran estos archivos. Se copiaron a
+`assets/images/` del portafolio y se **comprimieron con `sharp`** (pesaban 930 KB/1.2 MB originales,
+quedaron en ~33 KB/46 KB) antes de usarlos — revisar siempre el peso de cualquier imagen que venga de
+fuera del portafolio antes de copiarla tal cual. `images.thumbnail` usa el logo horizontal;
+`images.logo` usa el ícono cuadrado — **ojo**: `images.logo` no se renderiza en ningún componente
+todavía (es un campo del modelo sin UI, igual que `education.model.ts`), así que hoy no se ve en
+ningún lado pese a estar seteado. Si el usuario pide verlo, hay que agregar esa UI (gap pendiente, no
+asumir que ya existe).
+
+**Tecnologías**: iconos siguiendo la convención ya establecida, no inventados — `Django` reusa
+exactamente `code-slash-outline`/`#092E20` (mismo que su entrada en `skill.model.ts`), `Python` reusa
+`logo-python`/`#3776AB`, `Bootstrap` reusa `apps-outline`/`#7952b3` (mismo que la entrada de
+`demwolf-ia-music`). `PostgreSQL` (`server-outline`/`#336791`) y `PowerShell` (`terminal-outline`/
+`#5391FE`) no tenían convención previa en este portafolio, elegidos por analogía.
+
+**`aiCollaboration` queda sin completar a propósito** — no hay un relato confirmado por el usuario de
+cómo usó IA específicamente en este proyecto (a diferencia de MediTiempo/DemLauncher/Boutique, que sí
+lo tienen). No inventarlo; agregarlo solo si el usuario lo cuenta explícitamente.
+
+## Galería de capturas en el modal de detalles (2026-12-02)
+
+Al verificar visualmente las capturas de Ledger TI se encontró que `images.screenshots` (poblado con
+datos reales en **todos** los proyectos del portafolio, no solo Ledger TI) nunca se renderizaba en
+ningún lado — gap preexistente, análogo al de `images.logo`/`education.model.ts`. Como el usuario pidió
+explícitamente "añadir algunas fotos", se construyó la UI que faltaba en
+`projects-section.component.{html,scss,ts}`: una sección "Capturas de Pantalla" (grid de miniaturas)
+dentro del modal de detalles de proyecto, entre "Stack Tecnológico" y "Enlaces del Proyecto", con un
+lightbox a pantalla completa al hacer click en una miniatura (`selectedScreenshot`,
+`openScreenshot()`/`closeScreenshot()` en el `.ts`, siguiendo el mismo patrón de `cdr.detectChanges()`
+ya establecido para componentes lazy-loaded). Esto beneficia a todos los proyectos con `screenshots`
+poblado, no solo a Ledger TI.
+
+**Dos problemas de integración con Ionic, ya resueltos — tenerlos en cuenta para cualquier overlay
+nuevo dentro de un `ion-modal`:**
+1. Un `position: fixed` con `inset:0` puesto **dentro** de un `ion-content`/`ion-modal` NO cubre la
+   ventana real: el navegador lo reinterpreta como relativo al `.modal-wrapper` transformado por
+   Ionic (confirmado con `getBoundingClientRect()`: devolvía un rectángulo del tamaño del modal, no
+   del viewport). Si el elemento se saca fuera del `ion-modal` (como hermano a nivel de componente),
+   sí cubre toda la pantalla — pero entonces rompe el punto 2.
+2. Ionic cierra un `ion-modal` por "click afuera" con un listener en **fase de captura** que solo
+   comprueba si `event.target` cae fuera del `.modal-wrapper` — no depende de z-index ni de hit-test
+   real, así que ni `$event.stopPropagation()` en el handler de destino lo frena (la captura ya corrió
+   antes de que el evento llegue al target). Un overlay hijo del modal que se cierre con click-afuera
+   (como este lightbox) **tiene que vivir dentro del `ion-content` del modal**, no como hermano a nivel
+   de página, o Ionic lo trata como "click afuera" y cierra el modal padre entero.
+   **Conclusión aplicada**: el lightbox quedó dentro del `ion-content`, aceptando que cubra el área del
+   modal (no la ventana completa) — es el comportamiento correcto de todas formas, y evita el cierre
+   accidental. El botón de cerrar (×) no puede ir con `position:absolute` en la esquina superior del
+   overlay: el `<ion-header>` del modal se renderiza en una capa aparte siempre por encima del
+   `ion-content` y lo tapa/bloquea clicks (confirmado con Playwright: "ion-toolbar ... intercepts
+   pointer events"). Se resolvió poniendo el botón en el flujo normal (flex-column, `align-self:
+   flex-end`, justo encima de la imagen) en vez de posicionarlo absoluto.
 
 ## Gaps conocidos / deuda técnica
 
