@@ -154,7 +154,7 @@
                 <span
                   *ngFor="let tech of project.technologies.slice(0, 3)"
                   class="tech-tag"
-                  [style.color]="tech.color"
+                  [style.--tech-color]="tech.color"
                 >
                   <ion-icon *ngIf="tech.icon" [name]="tech.icon" class="tech-tag-icon"></ion-icon>
                   {{ tech.name }}{{ tech.version ? ' ' + tech.version : '' }}
@@ -431,13 +431,12 @@
               <div
                 *ngFor="let tech of selectedProject.technologies"
                 class="modal-tech-item"
-                [style.border-color]="tech.color"
+                [style.--tech-color]="tech.color"
               >
                 <ion-icon
                   *ngIf="tech.icon"
                   [name]="tech.icon"
                   class="modal-tech-icon"
-                  [style.color]="tech.color"
                 ></ion-icon>
                 <div class="modal-tech-info">
                   <span class="tech-name">{{ tech.name }}</span>
